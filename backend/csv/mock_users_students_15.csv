@@ -1,0 +1,16 @@
+email,firstname,lastname,role,password_hash,preference_person
+andrei.popescu@example.com,Andrei,Popescu,student,hash123,maria.ionescu@example.com
+maria.ionescu@example.com,Maria,Ionescu,student,hash123,paul.dragomir@example.com
+ioana.georgescu@example.com,Ioana,Georgescu,student,hash123,paul.dragomir@example.com
+vlad.stan@example.com,Vlad,Stan,student,hash123,stefan.enache@example.com
+elena.dumitrescu@example.com,Elena,Dumitrescu,student,hash123,laura.petrescu@example.com
+george.marin@example.com,George,Marin,student,hash123,vlad.stan@example.com
+diana.iliescu@example.com,Diana,Iliescu,student,hash123,cristina.vasilescu@example.com
+radu.voicu@example.com,Radu,Voicu,student,hash123,paul.dragomir@example.com
+ana.costache@example.com,Ana,Costache,student,hash123,george.marin@example.com
+mihai.matei@example.com,Mihai,Matei,student,hash123,stefan.enache@example.com
+alexandra.lazar@example.com,Alexandra,Lazar,student,hash123,maria.ionescu@example.com
+cristina.vasilescu@example.com,Cristina,Vasilescu,student,hash123,alexandra.lazar@example.com
+stefan.enache@example.com,Stefan,Enache,student,hash123,mihai.matei@example.com
+laura.petrescu@example.com,Laura,Petrescu,student,hash123,ioana.georgescu@example.com
+paul.dragomir@example.com,Paul,Dragomir,student,hash123,elena.dumitrescu@example.com

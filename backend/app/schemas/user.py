@@ -1,0 +1,19 @@
+from pydantic import BaseModel
+
+class UserBase(BaseModel):
+    email: str
+    firstname: str
+    lastname: str
+    role: str
+    password_hash: str
+    preference_person: str | None = None
+
+class UserCreate(UserBase):
+    pass
+
+class UserOut(UserBase):
+    user_id: int
+
+    model_config = {
+    "from_attributes": True
+    }
