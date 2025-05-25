@@ -1,5 +1,6 @@
-from sqlalchemy import Column, Integer, String, Text
+from sqlalchemy import Column, Integer, String, Text, TIMESTAMP
 from app.database import Base
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
 
 class Activities(Base):
@@ -10,10 +11,11 @@ class Activities(Base):
     no_of_activity = Column(Integer)
     duration = Column(Integer)
     no_of_people_per_activity = Column(Integer)
-    dates = Column(Text)
+    dates = Column(ARRAY(TIMESTAMP))
     activity_score = Column(Integer)
     min_no_of_activities = Column(Integer)
     max_no_of_activities = Column(Integer)
+    type = Column(String(10))  # NEW: "curs" or "lab"
 
     users = relationship("UserActivities", back_populates="activity")
     activity_preferences = relationship("UserActivityPreferences", back_populates="activity")

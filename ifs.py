@@ -1,101 +1,82 @@
-from collections import defaultdict
+import pandas as pd
+import random
 
-def assign_students_to_activities(students, activities):
-    """
-    Assign students to activities based on preferences, form match, and preferred peers.
+# Load Data
+users = pd.read_csv("user.csv")
+activities = pd.read_csv("activities.csv")
+user_activity_preferences = pd.read_csv("user_activity_preferences.csv")
+user_form_preferences = pd.read_csv("user_form_preferences.csv")
+form_preferences = pd.read_csv("form_preferences.csv")
 
-    Args:
-        students (list of dict): Each student must have keys 'id', 'name', 'preferences', 'form_pref', 'preference_person'.
-        activities (list of dict): Each activity must have keys 'code', 'name', 'score', 'max_students', 'development_focus'.
+# Build Mappings
+user_activity_pref_map = user_activity_preferences.groupby("user_id")["activity_id"].apply(list).to_dict()
+form_pref_map = user_form_preferences.merge(form_preferences, on="form_preferences_id")
+user_form_pref_map = form_pref_map.groupby("user_id")["text"].apply(lambda x: set(x.str.lower())).to_dict()
+activity_form_pref_map = form_preferences.groupby("activity_id")["text"].apply(lambda x: set(x.str.lower())).to_dict()
+activity_data = activities.set_index("activity_id").to_dict("index")
+students = users[users["role"] == "student"].copy()
 
-    Returns:
-        dict: Mapping of student names to their assigned activities.
-    """
-    student_lookup = {s["name"]: s for s in students}
+# Trackers
+assignments = {}
+activity_slots_used = {aid: 0 for aid in activities["activity_id"]}
+conflict_stats = {}
+explanations = {}
 
-    # Reset activity assignments
-    for activity in activities:
-        activity["assigned_students"] = []
+# Variable Selection
+def select_variable(current_assignments):
+    for student_id in students["user_id"]:
+        if student_id not in current_assignments or sum(activity_data[aid]["activity_score"] for aid in current_assignments[student_id]) < 4:
+            return student_id
+    return None
 
-    activity_map = {a["code"]: a for a in activities}
-    student_assignments = defaultdict(list)
-    assigned_students = set()
+# Preference Score
+def preference_score(student_id, activity_id):
+    score = 0
+    if student_id in user_activity_pref_map and activity_id in user_activity_pref_map[student_id]:
+        score += 2
+    if student_id in user_form_pref_map and activity_id in activity_form_pref_map:
+        if user_form_pref_map[student_id] & activity_form_pref_map[activity_id]:
+            score += 1
+    return score - conflict_stats.get((student_id, activity_id), 0)
 
-    for student in students:
-        if student["name"] in assigned_students:
-            continue
+# Value Selection
+def select_value(student_id, current_assignments):
+    domain = user_activity_pref_map.get(student_id, [])
+    remaining = 4 - sum(activity_data[aid]["activity_score"] for aid in current_assignments.get(student_id, []))
+    candidates = [(aid, preference_score(student_id, aid)) for aid in domain if activity_slots_used[aid] < activity_data[aid]["no_of_people_per_activity"] and activity_data[aid]["activity_score"] <= remaining]
+    candidates.sort(key=lambda x: -x[1])
+    return candidates[0][0] if candidates else None
 
-        total_score = 0
-        assignments = []
+# Main Loop
+iteration = 0
+max_iterations = 2000
+current_assignments = {}
+best_assignments = {}
 
-        friend_name = student.get("preference_person")
-        friend = student_lookup.get(friend_name) if friend_name else None
-        friend_total_score = 0
-        friend_assignments = []
+while iteration < max_iterations:
+    student_id = select_variable(current_assignments)
+    if student_id is None:
+        break
+    activity_id = select_value(student_id, current_assignments)
+    if activity_id is None:
+        iteration += 1
+        continue
+    if activity_slots_used[activity_id] >= activity_data[activity_id]["no_of_people_per_activity"]:
+        conflict_stats[(student_id, activity_id)] = conflict_stats.get((student_id, activity_id), 0) + 1
+        iteration += 1
+        continue
+    current_assignments.setdefault(student_id, []).append(activity_id)
+    activity_slots_used[activity_id] += 1
+    total_score = sum(activity_data[aid]["activity_score"] for aid in current_assignments[student_id])
+    if total_score > 4:
+        removed = current_assignments[student_id].pop(0)
+        activity_slots_used[removed] -= 1
+        conflict_stats[(student_id, removed)] = conflict_stats.get((student_id, removed), 0) + 1
+        explanations.setdefault(student_id, {}).setdefault(activity_id, []).append(("exceeds 4 points", removed))
+    if len(current_assignments) > len(best_assignments):
+        best_assignments = {k: v[:] for k, v in current_assignments.items()}
+    iteration += 1
 
-        for strict in [True, False]:  # strict match then relaxed match
-            for pref in student["preferences"]:
-                if pref not in activity_map:
-                    continue
-                activity = activity_map[pref]
-
-                required_slots = 2 if friend else 1
-                if len(activity["assigned_students"])+required_slots > activity["max_students"]:
-                    continue
-
-                form_match_student = student["form_pref"].lower() in activity["development_focus"].lower()
-                form_match_friend = friend and friend["form_pref"].lower() in activity["development_focus"].lower()
-
-                if not strict:
-                    form_match_student = True
-                    form_match_friend = True
-
-                # If the activity is worth 5 points, assign it alone
-                if activity["score"] == 5:
-                    if not friend and form_match_student:
-                        activity["assigned_students"].append(student["id"])
-                        assignments.append(activity["name"])
-                        total_score = 5
-                        break
-                    elif friend and form_match_student and form_match_friend:
-                        activity["assigned_students"].extend([student["id"], friend["id"]])
-                        assignments.append(activity["name"])
-                        friend_assignments.append(activity["name"])
-                        total_score = 5
-                        friend_total_score = 5
-                        assigned_students.add(friend["name"])
-                        break
-
-                # Joint assignment with 4-point limit across multiple activities
-                elif (
-                    friend
-                    and form_match_student
-                    and form_match_friend
-                    and total_score + activity["score"] <= 4
-                    and friend_total_score + activity["score"] <= 4
-                    ):
-                    activity["assigned_students"].extend([student["id"], friend["id"]])
-                    assignments.append(activity["name"])
-                    friend_assignments.append(activity["name"])
-                    total_score += activity["score"]
-                    friend_total_score += activity["score"]
-                    assigned_students.add(friend["name"])
-
-                # Solo assignment with 4-point limit across multiple activities
-                elif not friend and form_match_student and total_score + activity["score"] <= 4:
-                    activity["assigned_students"].append(student["id"])
-                    assignments.append(activity["name"])
-                    total_score += activity["score"]
-
-                # Stop assigning more if the score cap is reached
-                if total_score >= 4 and (not friend or friend_total_score >= 4):
-                    break
-            if total_score >= 4 and (not friend or friend_total_score >= 4):
-                break
-
-        if assignments:
-            student_assignments[student["name"]] = assignments
-        if friend and friend_assignments:
-            student_assignments[friend["name"]] = friend_assignments
-
-    return dict(student_assignments)
+# Output
+final_df = pd.DataFrame([(sid, ', '.join(str(aid) for aid in aids)) for sid, aids in best_assignments.items()], columns=["student_id", "assigned_activity_ids"])
+final_df.to_csv("final_assignments.csv", index=False)

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from app.database import Base, engine
-from app.routers import user, activity, user_activities, user_activities_preferences, form_preferences, user_form_preferences
+from app.routers import user, activity, user_activities, user_activities_preferences, form_preferences, user_form_preferences, assignments
 
 # Initialize app
 app = FastAPI()
@@ -8,6 +8,7 @@ app = FastAPI()
 # Include routers
 app.include_router(user.router)
 app.include_router(activity.router)
+app.include_router(assignments.router)
 app.include_router(user_activities.router)
 app.include_router(user_activities_preferences.router)
 app.include_router(form_preferences.router)
