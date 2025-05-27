@@ -1,0 +1,73 @@
+<div class="activity-container">
+    <div class="header">
+      <h1>Select Your Activity Preferences</h1>
+      <p>Choose and order your preferred activities</p>
+    </div>
+  
+    <div class="content" *ngIf="!loading">
+      <div class="available-activities">
+        <h2>Available Activities</h2>
+        <div class="activity-grid">
+          <div 
+            *ngFor="let activity of availableActivities" 
+            class="activity-card"
+            [class.selected]="isSelected(activity)"
+            (click)="toggleActivity(activity)">
+            <h3>{{ activity.name }}</h3>
+            <p *ngIf="activity.description" class="description">{{ activity.description }}</p>
+            <div class="activity-details">
+              <span class="detail"><strong>Duration:</strong> {{ activity.duration }} min</span>
+              <span class="detail"><strong>People:</strong> {{ activity.numberOfPeople }}</span>
+              <span class="detail"><strong>Score:</strong> {{ activity.activityScore }}</span>
+              <span class="detail"><strong>Type:</strong> {{ activity.type }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="selected-activities" *ngIf="selectedActivities.length > 0">
+        <h2>Your Activity Preferences (Drag to reorder)</h2>
+        <div 
+          cdkDropList 
+          class="activity-list"
+          (cdkDropListDropped)="drop($event)">
+          <div 
+            *ngFor="let activity of selectedActivities; let i = index" 
+            class="selected-activity-item"
+            cdkDrag>
+            <span class="order-number">{{ i + 1 }}</span>
+            <div class="activity-info">
+              <span class="activity-name">{{ activity.name }}</span>
+              <span class="activity-type">{{ activity.type }}</span>
+            </div>
+            <button class="remove-btn" (click)="toggleActivity(activity)">×</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="actions">
+        <button 
+          class="confirm-btn"
+          [disabled]="selectedActivities.length === 0"
+          (click)="openConfirmDialog()">
+          Confirm Selection
+        </button>
+      </div>
+    </div>
+  
+    <div class="loading" *ngIf="loading">
+      <p>Loading activities...</p>
+    </div>
+  
+    <!-- Confirm Dialog -->
+    <div class="dialog-overlay" *ngIf="showConfirmDialog" (click)="closeConfirmDialog()">
+      <div class="dialog" (click)="$event.stopPropagation()">
+        <h3>Confirm Your Selection</h3>
+        <p>Are you sure you want to proceed with these activity preferences?</p>
+        <div class="dialog-actions">
+          <button class="cancel-btn" (click)="closeConfirmDialog()">Cancel</button>
+          <button class="confirm-btn" (click)="confirmSelection()">Yes, Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>

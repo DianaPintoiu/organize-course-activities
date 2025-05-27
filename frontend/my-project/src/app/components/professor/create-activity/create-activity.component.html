@@ -1,0 +1,179 @@
+<div class="create-activity-container">
+    <div class="header">
+      <h1>Manage Activities</h1>
+      <p>Create and manage activities for your students</p>
+    </div>
+  
+    <div class="content">
+      <!-- Activity Form -->
+      <div class="form-section">
+        <h2>{{ editingActivity ? 'Edit Activity' : 'Create New Activity' }}</h2>
+        
+        <form [formGroup]="activityForm" (ngSubmit)="onSubmit()" class="activity-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Activity Name *</label>
+              <input 
+                type="text" 
+                id="name" 
+                formControlName="name"
+                [class.error]="isFieldInvalid('name')"
+                placeholder="Enter activity name">
+              <div class="error-message" *ngIf="isFieldInvalid('name')">
+                Activity name is required
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label for="type">Activity Type *</label>
+              <select 
+                id="type" 
+                formControlName="type"
+                [class.error]="isFieldInvalid('type')">
+                <option value="">Select type</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Lecture">Lecture</option>
+                <option value="Lab">Lab</option>
+                <option value="Seminar">Seminar</option>
+                <option value="Project">Project</option>
+              </select>
+              <div class="error-message" *ngIf="isFieldInvalid('type')">
+                Activity type is required
+              </div>
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea 
+              id="description" 
+              formControlName="description"
+              placeholder="Enter activity description (optional)"
+              rows="3"></textarea>
+          </div>
+  
+          <div class="form-row">
+            <div class="form-group">
+              <label for="duration">Duration (minutes) *</label>
+              <input 
+                type="number" 
+                id="duration" 
+                formControlName="duration"
+                [class.error]="isFieldInvalid('duration')"
+                placeholder="60"
+                min="1">
+              <div class="error-message" *ngIf="isFieldInvalid('duration')">
+                Duration must be at least 1 minute
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label for="numberOfPeople">Number of People *</label>
+              <input 
+                type="number" 
+                id="numberOfPeople" 
+                formControlName="numberOfPeople"
+                [class.error]="isFieldInvalid('numberOfPeople')"
+                placeholder="10"
+                min="1">
+              <div class="error-message" *ngIf="isFieldInvalid('numberOfPeople')">
+                Number of people must be at least 1
+              </div>
+            </div>
+          </div>
+  
+          <div class="form-row">
+            <div class="form-group">
+              <label for="activityScore">Activity Score *</label>
+              <input 
+                type="number" 
+                id="activityScore" 
+                formControlName="activityScore"
+                [class.error]="isFieldInvalid('activityScore')"
+                placeholder="100"
+                min="0">
+              <div class="error-message" *ngIf="isFieldInvalid('activityScore')">
+                Activity score must be 0 or greater
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label for="maxNumberOfActivities">Max Number of Activities *</label>
+              <input 
+                type="number" 
+                id="maxNumberOfActivities" 
+                formControlName="maxNumberOfActivities"
+                [class.error]="isFieldInvalid('maxNumberOfActivities')"
+                placeholder="5"
+                min="1">
+              <div class="error-message" *ngIf="isFieldInvalid('maxNumberOfActivities')">
+                Max number must be at least 1
+              </div>
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label for="professorName">Professor Name *</label>
+            <input 
+              type="text" 
+              id="professorName" 
+              formControlName="professorName"
+              [class.error]="isFieldInvalid('professorName')"
+              placeholder="Enter professor name">
+            <div class="error-message" *ngIf="isFieldInvalid('professorName')">
+              Professor name is required
+            </div>
+          </div>
+  
+          <div class="form-actions">
+            <button type="button" class="cancel-btn" (click)="resetForm()" *ngIf="editingActivity">
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">
+              {{ editingActivity ? 'Update Activity' : 'Create Activity' }}
+            </button>
+          </div>
+        </form>
+      </div>
+  
+      <!-- Activities List -->
+      <div class="activities-section">
+        <div class="section-header">
+          <h2>Created Activities ({{ activities.length }})</h2>
+          <button class="calendar-btn" (click)="goToCalendar()">
+            Go to Calendar
+          </button>
+        </div>
+  
+        <div class="activities-list" *ngIf="!loading">
+          <div *ngFor="let activity of activities" class="activity-item">
+            <div class="activity-info">
+              <h3>{{ activity.name }}</h3>
+              <p class="activity-type">{{ activity.type }}</p>
+              <p class="activity-description" *ngIf="activity.description">
+                {{ activity.description }}
+              </p>
+              <div class="activity-details">
+                <span><strong>Duration:</strong> {{ activity.duration }}min</span>
+                <span><strong>People:</strong> {{ activity.numberOfPeople }}</span>
+                <span><strong>Score:</strong> {{ activity.activityScore }}</span>
+                <span><strong>Professor:</strong> {{ activity.professorName }}</span>
+              </div>
+            </div>
+            <div class="activity-actions">
+              <button class="edit-btn" (click)="editActivity(activity)">Edit</button>
+              <button class="delete-btn" (click)="deleteActivity(activity)">Delete</button>
+            </div>
+          </div>
+  
+          <div class="empty-state" *ngIf="activities.length === 0">
+            <p>No activities created yet. Create your first activity above!</p>
+          </div>
+        </div>
+  
+        <div class="loading" *ngIf="loading">
+          <p>Loading activities...</p>
+        </div>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,240 @@
+.assigned-activities-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #2c5aa0;
+  }
+  
+  .header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .header p {
+    font-size: 1.1rem;
+    color: #666;
+  }
+  
+  .content {
+    margin-bottom: 30px;
+  }
+  
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 25px;
+  }
+  
+  .activity-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 4px solid #2c5aa0;
+  }
+  
+  .activity-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  }
+  
+  .activity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+  }
+  
+  .activity-header h3 {
+    color: #2c5aa0;
+    margin: 0;
+    font-size: 1.4rem;
+    flex: 1;
+    margin-right: 15px;
+  }
+  
+  .activity-type-badge {
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .activity-description {
+    margin-bottom: 20px;
+  }
+  
+  .activity-description p {
+    color: #555;
+    line-height: 1.5;
+    margin: 0;
+  }
+  
+  .activity-details {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+  
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  
+  .detail-row:last-child {
+    margin-bottom: 0;
+  }
+  
+  .detail-label {
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .detail-value {
+    color: #666;
+  }
+  
+  .activity-schedule {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-radius: 8px;
+    border: 1px solid #2196f3;
+  }
+  
+  .schedule-icon {
+    font-size: 1.5rem;
+    margin-right: 12px;
+  }
+  
+  .schedule-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .schedule-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 4px;
+  }
+  
+  .schedule-date {
+    font-weight: 600;
+    color: #2c5aa0;
+    font-size: 1rem;
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+  }
+  
+  .empty-state h2 {
+    color: #2c5aa0;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+  }
+  
+  .empty-state p {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #e9ecef;
+    border-top: 4px solid #2c5aa0;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  .loading p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .assigned-activities-container {
+      padding: 15px;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+    }
+    
+    .activities-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    
+    .activity-card {
+      padding: 20px;
+    }
+    
+    .activity-header {
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .activity-header h3 {
+      margin-right: 0;
+    }
+    
+    .activity-type-badge {
+      align-self: flex-start;
+    }
+    
+    .detail-row {
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .activity-schedule {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+    
+    .schedule-info {
+      align-items: center;
+    }
+  }

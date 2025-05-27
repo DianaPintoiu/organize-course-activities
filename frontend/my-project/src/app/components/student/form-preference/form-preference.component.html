@@ -1,0 +1,52 @@
+<div class="preference-container">
+    <div class="header">
+      <h1>Select Your Preferences</h1>
+      <p>Choose and order your preferences for activities</p>
+    </div>
+  
+    <div class="content" *ngIf="!loading">
+      <div class="available-preferences">
+        <h2>Available Preferences</h2>
+        <div class="preference-grid">
+          <div 
+            *ngFor="let preference of availablePreferences" 
+            class="preference-card"
+            [class.selected]="isSelected(preference)"
+            (click)="togglePreference(preference)">
+            <h3>{{ preference.name }}</h3>
+            <p *ngIf="preference.description">{{ preference.description }}</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="selected-preferences" *ngIf="selectedPreferences.length > 0">
+        <h2>Your Selected Preferences (Drag to reorder)</h2>
+        <div 
+          cdkDropList 
+          class="preference-list"
+          (cdkDropListDropped)="drop($event)">
+          <div 
+            *ngFor="let preference of selectedPreferences; let i = index" 
+            class="selected-preference-item"
+            cdkDrag>
+            <span class="order-number">{{ i + 1 }}</span>
+            <span class="preference-name">{{ preference.name }}</span>
+            <button class="remove-btn" (click)="togglePreference(preference)">×</button>
+          </div>
+        </div>
+      </div>
+  
+      <div class="actions">
+        <button 
+          class="lock-btn"
+          [disabled]="selectedPreferences.length === 0"
+          (click)="lockInPreferences()">
+          Lock In Preferences
+        </button>
+      </div>
+    </div>
+  
+    <div class="loading" *ngIf="loading">
+      <p>Loading preferences...</p>
+    </div>
+  </div>

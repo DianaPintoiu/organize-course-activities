@@ -1,0 +1,248 @@
+.person-preference-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2c5aa0;
+  }
+  
+  .header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+  }
+  
+  .header p {
+    font-size: 1.1rem;
+    color: #666;
+  }
+  
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  
+  .section {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .section h2 {
+    color: #2c5aa0;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+  }
+  
+  .search-container {
+    margin-bottom: 25px;
+  }
+  
+  .search-input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  
+  .search-input:focus {
+    outline: none;
+    border-color: #2c5aa0;
+  }
+  
+  .students-grid,
+  .ta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+  
+  .student-card,
+  .ta-card {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .student-card:hover:not(.disabled),
+  .ta-card:hover {
+    border-color: #2c5aa0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  .student-card.selected,
+  .ta-card.selected {
+    border-color: #2c5aa0;
+    background-color: #e3f2fd;
+  }
+  
+  .student-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  .student-info {
+    flex: 1;
+  }
+  
+  .student-card h3,
+  .ta-card h3 {
+    margin: 0 0 8px 0;
+    color: #2c5aa0;
+    font-size: 1.2rem;
+  }
+  
+  .student-card p,
+  .ta-card p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+  }
+  
+  .selection-indicator {
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  
+  .selected-persons {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+  }
+  
+  .selected-persons h3 {
+    color: #2c5aa0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+  }
+  
+  .selected-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .selected-person {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+  }
+  
+  .selected-person span {
+    color: #333;
+    font-weight: 500;
+  }
+  
+  .remove-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .remove-btn:hover {
+    background: #c82333;
+  }
+  
+  .actions {
+    text-align: center;
+    margin-top: 30px;
+  }
+  
+  .submit-btn {
+    background: #2c5aa0;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .submit-btn:hover:not(:disabled) {
+    background: #1e3d72;
+  }
+  
+  .submit-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .loading {
+    text-align: center;
+    padding: 50px;
+    color: #666;
+    font-size: 1.2rem;
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .students-grid,
+    .ta-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .header h1 {
+      font-size: 2rem;
+    }
+    
+    .person-preference-container {
+      padding: 15px;
+    }
+    
+    .section {
+      padding: 20px;
+    }
+    
+    .selected-person {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    
+    .remove-btn {
+      align-self: flex-end;
+    }
+  }

@@ -1,0 +1,52 @@
+import { Component, type OnInit } from "@angular/core"
+import { Router } from "@angular/router"
+import { CommonModule } from "@angular/common"
+
+@Component({
+  selector: "app-student-dashboard",
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: "./student-dashboard.component.html",
+  styleUrls: ["./student-dashboard.component.css"],
+})
+export class StudentDashboardComponent implements OnInit {
+  studentName = "Student"
+  completedSteps: boolean[] = [false, false, false, false]
+
+  constructor(private router: Router) {
+    console.log("StudentDashboardComponent constructor called")
+  }
+
+  ngOnInit(): void {
+    console.log("StudentDashboardComponent ngOnInit called")
+    this.checkCompletedSteps()
+  }
+  
+  get completedCount(): number {
+    return this.completedSteps?.filter(step => step).length ?? 0;
+  }
+
+  checkCompletedSteps(): void {
+    this.completedSteps[0] = !!localStorage.getItem("selectedPreferences")
+    this.completedSteps[1] = !!localStorage.getItem("selectedActivities")
+    this.completedSteps[2] = !!localStorage.getItem("personPreferences")
+  }
+
+  navigateToStep(step: number): void {
+    const routes = [
+      "/student/preferences",
+      "/student/activities",
+      "/student/person-preference",
+      "/student/assigned-activities",
+    ]
+
+    console.log("Navigating to:", routes[step])
+    this.router.navigate([routes[step]])
+  }
+
+  getStepStatus(step: number): string {
+    if (this.completedSteps[step]) return "completed"
+    if (step === 0 || this.completedSteps[step - 1]) return "available"
+    return "locked"
+  }
+}

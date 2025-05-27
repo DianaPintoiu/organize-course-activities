@@ -1,0 +1,76 @@
+<div class="person-preference-container">
+    <div class="header">
+      <h1>Select Your Preferences</h1>
+      <p>Choose up to 3 people you'd like to work with and select a teaching assistant</p>
+    </div>
+  
+    <div class="content" *ngIf="!loading">
+      <!-- Person Selection -->
+      <div class="section">
+        <h2>Preferred People ({{ selectedPersons.length }}/{{ maxPersons }})</h2>
+        
+        <div class="search-container">
+          <input 
+            type="text" 
+            class="search-input"
+            placeholder="Search by email or name..."
+            [(ngModel)]="searchTerm"
+            (input)="filterStudents()">
+        </div>
+  
+        <div class="students-grid">
+          <div 
+            *ngFor="let student of filteredStudents" 
+            class="student-card"
+            [class.selected]="isPersonSelected(student)"
+            [class.disabled]="!isPersonSelected(student) && selectedPersons.length >= maxPersons"
+            (click)="selectPerson(student)">
+            <div class="student-info">
+              <h3>{{ student.name }}</h3>
+              <p>{{ student.email }}</p>
+            </div>
+            <div class="selection-indicator" *ngIf="isPersonSelected(student)">✓</div>
+          </div>
+        </div>
+  
+        <div class="selected-persons" *ngIf="selectedPersons.length > 0">
+          <h3>Selected People:</h3>
+          <div class="selected-list">
+            <div *ngFor="let person of selectedPersons" class="selected-person">
+              <span>{{ person.name }} ({{ person.email }})</span>
+              <button class="remove-btn" (click)="removePerson(person)">×</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Teaching Assistant Selection -->
+      <div class="section">
+        <h2>Select Teaching Assistant</h2>
+        <div class="ta-grid">
+          <div 
+            *ngFor="let ta of teachingAssistants" 
+            class="ta-card"
+            [class.selected]="selectedTA?.id === ta.id"
+            (click)="selectTA(ta)">
+            <h3>{{ ta.name }}</h3>
+            <p>{{ ta.email }}</p>
+            <div class="selection-indicator" *ngIf="selectedTA?.id === ta.id">✓</div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="actions">
+        <button 
+          class="submit-btn"
+          [disabled]="selectedPersons.length === 0 || !selectedTA"
+          (click)="submitPreferences()">
+          Submit All Preferences
+        </button>
+      </div>
+    </div>
+  
+    <div class="loading" *ngIf="loading">
+      <p>Loading data...</p>
+    </div>
+  </div>
