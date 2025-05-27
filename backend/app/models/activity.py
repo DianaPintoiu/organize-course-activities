@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, Text, TIMESTAMP
+from sqlalchemy.ext.mutable import MutableList
 from app.database import Base
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import relationship
@@ -11,7 +12,7 @@ class Activities(Base):
     no_of_activity = Column(Integer)
     duration = Column(Integer)
     no_of_people_per_activity = Column(Integer)
-    dates = Column(ARRAY(TIMESTAMP))
+    dates = Column(MutableList.as_mutable(ARRAY(TIMESTAMP)))
     activity_score = Column(Integer)
     min_no_of_activities = Column(Integer)
     max_no_of_activities = Column(Integer)

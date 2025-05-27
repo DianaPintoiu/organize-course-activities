@@ -47,7 +47,7 @@ export class StorageService {
     this.setItem('selectedPreferences', preferences);
   }
 
-  getPreferences(): any {
+  getFormPreferences(): any {
     return this.getItem('selectedPreferences');
   }
 

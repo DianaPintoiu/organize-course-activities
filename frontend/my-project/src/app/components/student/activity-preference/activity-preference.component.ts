@@ -33,6 +33,7 @@ export class ActivityPreferenceComponent implements OnInit {
       next: (activities) => {
         this.availableActivities = activities
         this.loading = false
+        console.log("Activities loaded:", this.availableActivities)
       },
       error: (error) => {
         console.error("Error loading activities:", error)
@@ -42,7 +43,7 @@ export class ActivityPreferenceComponent implements OnInit {
   }
 
   toggleActivity(activity: Activity): void {
-    const index = this.selectedActivities.findIndex((a) => a.id === activity.id)
+    const index = this.selectedActivities.findIndex((a) => a.activity_id === activity.activity_id)
     if (index > -1) {
       this.selectedActivities.splice(index, 1)
     } else {
@@ -51,7 +52,7 @@ export class ActivityPreferenceComponent implements OnInit {
   }
 
   isSelected(activity: Activity): boolean {
-    return this.selectedActivities.some((a) => a.id === activity.id)
+    return this.selectedActivities.some((a) => a.activity_id === activity.activity_id)
   }
 
   drop(event: CdkDragDrop<Activity[]>): void {

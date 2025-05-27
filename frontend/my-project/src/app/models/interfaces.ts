@@ -1,30 +1,29 @@
 export interface Preference {
-    id: string;
-    name: string;
-    description?: string;
+    form_preferences_id: string;
+    text: string;
   }
   
   export interface Activity {
-    id: string;
+    activity_id: number;
     name: string;
     description?: string;
     duration: number;
-    numberOfPeople: number;
-    activityScore: number;
+    no_of_people_per_activity: number;
+    activity_score: number;
     maxNumberOfActivities: number;
     type: string;
-    professorName: string;
-    scheduledDate?: Date;
+    teaching_assistant: string;
+    dates?: Date;
   }
   
   export interface Student {
-    id: string;
+    user_id: number;
     email: string;
     name: string;
   }
   
   export interface TeachingAssistant {
-    id: string;
+    user_id: number;
     name: string;
     email: string;
   }
@@ -38,7 +37,7 @@ export interface Preference {
   
   export interface CalendarEvent {
     id: string;
-    activityId: string;
+    activityId: number;
     title: string;
     date: Date;
     duration: number;

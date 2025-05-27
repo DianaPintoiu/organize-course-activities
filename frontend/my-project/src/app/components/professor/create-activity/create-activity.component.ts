@@ -28,11 +28,10 @@ export class CreateActivityComponent implements OnInit {
       name: ["", [Validators.required]],
       description: [""],
       duration: ["", [Validators.required, Validators.min(1)]],
-      numberOfPeople: ["", [Validators.required, Validators.min(1)]],
-      activityScore: ["", [Validators.required, Validators.min(0)]],
-      maxNumberOfActivities: ["", [Validators.required, Validators.min(1)]],
+      no_of_people_per_activity: ["", [Validators.required, Validators.min(1)]],
+      activity_score: ["", [Validators.required, Validators.min(0)]],
       type: ["", [Validators.required]],
-      professorName: ["", [Validators.required]],
+      teaching_assistant: [""],
     })
   }
 
@@ -63,7 +62,7 @@ export class CreateActivityComponent implements OnInit {
         const updatedActivity = { ...this.editingActivity, ...activityData }
         this.apiService.updateActivity(updatedActivity).subscribe({
           next: (activity) => {
-            const index = this.activities.findIndex((a) => a.id === activity.id)
+            const index = this.activities.findIndex((a) => a.activity_id === activity.activity_id)
             if (index > -1) {
               this.activities[index] = activity
             }
@@ -101,13 +100,23 @@ export class CreateActivityComponent implements OnInit {
 
   deleteActivity(activity: Activity): void {
     if (confirm("Are you sure you want to delete this activity?")) {
-      const index = this.activities.findIndex((a) => a.id === activity.id)
-      if (index > -1) {
-        this.activities.splice(index, 1)
-        alert("Activity deleted successfully!")
-      }
+      this.apiService.deleteActivity(activity.activity_id).subscribe({
+        next: () => {
+          const index = this.activities.findIndex((a) => a.activity_id === activity.activity_id)
+          if (index > -1) {
+            this.activities.splice(index, 1)
+            alert("Activity deleted successfully!")
+          }
+        },
+        error: (error) => {
+          console.error("Error deleting activity:", error)
+          alert("Error deleting activity. Please try again.")
+        },
+      })
+      
     }
   }
+
 
   resetForm(): void {
     this.activityForm.reset()

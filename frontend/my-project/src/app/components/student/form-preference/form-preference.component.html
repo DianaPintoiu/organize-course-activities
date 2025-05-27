@@ -13,8 +13,7 @@
             class="preference-card"
             [class.selected]="isSelected(preference)"
             (click)="togglePreference(preference)">
-            <h3>{{ preference.name }}</h3>
-            <p *ngIf="preference.description">{{ preference.description }}</p>
+            <h3>{{ preference.text }}</h3>
           </div>
         </div>
       </div>
@@ -30,7 +29,7 @@
             class="selected-preference-item"
             cdkDrag>
             <span class="order-number">{{ i + 1 }}</span>
-            <span class="preference-name">{{ preference.name }}</span>
+            <span class="preference-text">{{ preference.text }}</span>
             <button class="remove-btn" (click)="togglePreference(preference)">×</button>
           </div>
         </div>

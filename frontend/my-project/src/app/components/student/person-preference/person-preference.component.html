@@ -51,11 +51,11 @@
           <div 
             *ngFor="let ta of teachingAssistants" 
             class="ta-card"
-            [class.selected]="selectedTA?.id === ta.id"
+            [class.selected]="selectedTA?.user_id === ta.user_id"
             (click)="selectTA(ta)">
             <h3>{{ ta.name }}</h3>
             <p>{{ ta.email }}</p>
-            <div class="selection-indicator" *ngIf="selectedTA?.id === ta.id">✓</div>
+            <div class="selection-indicator" *ngIf="selectedTA?.user_id === ta.user_id">✓</div>
           </div>
         </div>
       </div>

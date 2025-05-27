@@ -40,6 +40,7 @@ export class PersonPreferenceComponent implements OnInit {
         this.teachingAssistants = tas || []
         this.filteredStudents = [...this.students]
         this.loading = false
+        console.log(this.teachingAssistants)
       })
       .catch((error) => {
         console.error("Error loading data:", error)
@@ -71,14 +72,14 @@ export class PersonPreferenceComponent implements OnInit {
   }
 
   removePerson(student: Student): void {
-    const index = this.selectedPersons.findIndex((p) => p.id === student.id)
+    const index = this.selectedPersons.findIndex((p) => p.user_id === student.user_id)
     if (index > -1) {
       this.selectedPersons.splice(index, 1)
     }
   }
 
   isPersonSelected(student: Student): boolean {
-    return this.selectedPersons.some((p) => p.id === student.id)
+    return this.selectedPersons.some((p) => p.user_id === student.user_id)
   }
 
   selectTA(ta: TeachingAssistant): void {
@@ -97,8 +98,8 @@ export class PersonPreferenceComponent implements OnInit {
     }
 
     const preferences = {
-      preferredPersons: this.selectedPersons.map((p) => p.id),
-      teachingAssistant: this.selectedTA.id,
+      preferredPersons: this.selectedPersons.map((p) => p.user_id),
+      teachingAssistant: this.selectedTA.user_id,
     }
 
     // Store in local storage or submit to backend

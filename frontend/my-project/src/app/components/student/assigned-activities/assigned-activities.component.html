@@ -27,15 +27,15 @@
             </div>
             <div class="detail-row">
               <span class="detail-label">Group Size:</span>
-              <span class="detail-value">{{ activity.numberOfPeople }} people</span>
+              <span class="detail-value">{{ activity.no_of_people_per_activity }} people</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">Activity Score:</span>
-              <span class="detail-value">{{ activity.activityScore }} points</span>
+              <span class="detail-value">{{ activity.activity_score }} points</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">Professor:</span>
-              <span class="detail-value">{{ activity.professorName }}</span>
+              <span class="detail-value">{{ activity.teaching_assistant }}</span>
             </div>
           </div>
   
@@ -43,7 +43,7 @@
             <div class="schedule-icon">📅</div>
             <div class="schedule-info">
               <span class="schedule-label">Scheduled for:</span>
-              <span class="schedule-date">{{ formatDate(activity.scheduledDate) }}</span>
+              <span class="schedule-date">{{ formatDate(activity.dates) }}</span>
             </div>
           </div>
         </div>

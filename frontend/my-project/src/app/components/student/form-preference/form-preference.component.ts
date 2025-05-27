@@ -28,10 +28,11 @@ export class FormPreferenceComponent implements OnInit {
 
   loadPreferences(): void {
     this.loading = true
-    this.apiService.getPreferences().subscribe({
+    this.apiService.getFormPreferences().subscribe({
       next: (preferences) => {
         this.availablePreferences = preferences
         this.loading = false
+        console.log("Preferences loaded:", this.availablePreferences)
       },
       error: (error) => {
         console.error("Error loading preferences:", error)
@@ -41,7 +42,7 @@ export class FormPreferenceComponent implements OnInit {
   }
 
   togglePreference(preference: Preference): void {
-    const index = this.selectedPreferences.findIndex((p) => p.id === preference.id)
+    const index = this.selectedPreferences.findIndex((p) => p.form_preferences_id === preference.form_preferences_id)
     if (index > -1) {
       this.selectedPreferences.splice(index, 1)
     } else {
@@ -50,7 +51,7 @@ export class FormPreferenceComponent implements OnInit {
   }
 
   isSelected(preference: Preference): boolean {
-    return this.selectedPreferences.some((p) => p.id === preference.id)
+    return this.selectedPreferences.some((p) => p.form_preferences_id === preference.form_preferences_id)
   }
 
   drop(event: CdkDragDrop<Preference[]>): void {

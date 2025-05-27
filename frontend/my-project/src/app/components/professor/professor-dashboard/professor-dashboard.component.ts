@@ -11,7 +11,7 @@ import { ApiService } from "../../../services/api.service"
   styleUrls: ["./professor-dashboard.component.css"],
 })
 export class ProfessorDashboardComponent implements OnInit {
-  professorName = "Professor"
+  teaching_assistant = "Professor"
   stats = {
     totalActivities: 0,
     scheduledActivities: 0,
@@ -37,7 +37,7 @@ export class ProfessorDashboardComponent implements OnInit {
     Promise.all([this.apiService.getActivities().toPromise(), this.apiService.getStudents().toPromise()])
       .then(([activities, students]) => {
         this.stats.totalActivities = activities?.length || 0
-        this.stats.scheduledActivities = activities?.filter((a) => a.scheduledDate).length || 0
+        this.stats.scheduledActivities = activities?.filter((a) => a.dates).length || 0
         this.stats.totalStudents = students?.length || 0
         this.stats.submittedPreferences = Math.floor((students?.length || 0) * 0.7)
         this.loading = false

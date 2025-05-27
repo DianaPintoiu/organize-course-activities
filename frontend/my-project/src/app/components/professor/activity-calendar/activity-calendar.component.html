@@ -15,7 +15,7 @@
             <div 
               *ngFor="let activity of activities" 
               class="activity-option"
-              [class.selected]="selectedActivity?.id === activity.id"
+              [class.selected]="selectedActivity?.activity_id === activity.activity_id"
               (click)="selectActivity(activity)">
               <h4>{{ activity.name }}</h4>
               <p>{{ activity.type }} - {{ activity.duration }}min</p>

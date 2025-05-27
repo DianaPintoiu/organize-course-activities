@@ -13,7 +13,7 @@ import type { Activity } from "../../../models/interfaces"
 export class AssignedActivitiesComponent implements OnInit {
   assignedActivities: Activity[] = []
   loading = false
-  studentId = "current-student-id" // This would come from authentication service
+  studentId = 1 // TODO: Replace with actual student ID from authentication context
 
   constructor(private apiService: ApiService) {}
 

@@ -25,6 +25,14 @@ def create(user: UserCreate, db: Session = Depends(get_db)):
 def read_users(db: Session = Depends(get_db)):
     return crud_user.get_users(db)
 
+@router.get("/teaching-assistants")
+def get_tas(db: Session = Depends(get_db)):
+    return crud_user.get_ta_users(db)
+
+@router.get("/students")
+def get_tas(db: Session = Depends(get_db)):
+    return crud_user.get_student_users(db)
+
 @router.get("/{user_id}/preferences")
 def get_user_preferences(user_id: int, db: Session = Depends(get_db)):
     # Activity preferences

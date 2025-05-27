@@ -20,6 +20,7 @@ export class ActivityCalendarComponent implements OnInit {
   currentDate = new Date()
   calendarDays: Date[] = []
   loading = false
+  activityDates: { [activity_id: string]: Date[] } = {}
 
   constructor(private apiService: ApiService) {}
 
@@ -32,7 +33,26 @@ export class ActivityCalendarComponent implements OnInit {
     this.loading = true
     this.apiService.getActivities().subscribe({
       next: (activities) => {
-        this.activities = activities
+        this.activities = activities.sort((a, b) => a.activity_id - b.activity_id);
+        this.calendarEvents = []
+  
+        // Populate calendar events from activity dates
+        for (const activity of activities) {
+          if (activity.dates && Array.isArray(activity.dates)) {
+            for (const dateString of activity.dates) {
+              const date = new Date(dateString)
+              const event: CalendarEvent = {
+                id: `${activity.activity_id}-${date.getTime()}`,
+                activityId: activity.activity_id,
+                title: activity.name,
+                date,
+                duration: activity.duration,
+              }
+              this.calendarEvents.push(event)
+            }
+          }
+        }
+  
         this.loading = false
       },
       error: (error) => {
@@ -41,6 +61,7 @@ export class ActivityCalendarComponent implements OnInit {
       },
     })
   }
+  
 
   generateCalendarDays(): void {
     const year = this.currentDate.getFullYear()
@@ -64,42 +85,78 @@ export class ActivityCalendarComponent implements OnInit {
 
   scheduleActivity(): void {
     if (!this.selectedActivity || !this.selectedDate || !this.selectedTime) {
-      alert("Please select an activity, date, and time")
-      return
+      alert("Please select an activity, date, and time");
+      return;
     }
-
-    const dateTime = new Date(`${this.selectedDate}T${this.selectedTime}`)
-
-    this.apiService.scheduleActivity(this.selectedActivity.id, dateTime).subscribe({
+  
+    const newStart = new Date(`${this.selectedDate}T${this.selectedTime}`);
+    console.log(newStart)
+    const newEnd = new Date(newStart.getTime() + this.selectedActivity.duration * 60000);
+    console.log(newEnd)
+    console.log(this.calendarEvents)
+    // Check for conflict with any scheduled activity
+    const conflict = this.calendarEvents.some(event => {
+      const existingStart = event.date;
+      console.log(existingStart)
+      const existingEnd = new Date(existingStart.getTime() + event.duration * 60000);
+      console.log(existingEnd)
+      return newStart >= existingEnd && newEnd <= existingStart;
+    });
+  
+    if (conflict) {
+      alert("This time slot overlaps with an already scheduled activity.");
+      return;
+    }
+  
+    // No conflict: proceed to schedule
+    this.apiService.scheduleActivity(this.selectedActivity.activity_id, newStart).subscribe({
       next: () => {
         const newEvent: CalendarEvent = {
           id: Date.now().toString(),
-          activityId: this.selectedActivity!.id,
+          activityId: this.selectedActivity!.activity_id,
           title: this.selectedActivity!.name,
-          date: dateTime,
+          date: newStart,
           duration: this.selectedActivity!.duration,
-        }
-        this.calendarEvents.push(newEvent)
-        this.resetSelection()
-        alert("Activity scheduled successfully!")
+        };
+        this.calendarEvents.push(newEvent);
+  
+        // Keep calendar events sorted by time
+        this.calendarEvents.sort((a, b) => a.date.getTime() - b.date.getTime());
+  
+        this.resetSelection();
+        alert("Activity scheduled successfully!");
       },
       error: (error) => {
-        console.error("Error scheduling activity:", error)
-        alert("Error scheduling activity. Please try again.")
+        console.error("Error scheduling activity:", error);
+        alert("Error scheduling activity. Please try again.");
       },
-    })
+    });
   }
+  
+
 
   getEventsForDate(date: Date): CalendarEvent[] {
-    return this.calendarEvents.filter((event) => event.date.toDateString() === date.toDateString())
+    return this.calendarEvents
+    .filter((event) => event.date.toDateString() === date.toDateString())
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
   }
 
   removeEvent(event: CalendarEvent): void {
     if (confirm("Are you sure you want to remove this scheduled activity?")) {
-      const index = this.calendarEvents.findIndex((e) => e.id === event.id)
-      if (index > -1) {
-        this.calendarEvents.splice(index, 1)
-      }
+      this.apiService.deleteScheduledActivity(event.activityId, event.date).subscribe({
+        next: () => {
+          const index = this.calendarEvents.findIndex((e) => e.id === event.id)
+          if (index > -1) {
+            this.calendarEvents.splice(index, 1)
+          }
+          alert("Activity removed successfully!")
+        },
+        error: (error) => {
+          console.error("Error removing activity:", error)
+          alert("Error removing activity. Please try again.")
+        },
+      })
+      
     }
   }
 
