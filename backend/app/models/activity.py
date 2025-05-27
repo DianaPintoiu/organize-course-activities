@@ -15,7 +15,8 @@ class Activities(Base):
     activity_score = Column(Integer)
     min_no_of_activities = Column(Integer)
     max_no_of_activities = Column(Integer)
-    type = Column(String(10))  # NEW: "curs" or "lab"
+    type = Column(String(10))  # "curs" or "lab"
+    teaching_assistant = Column(String, nullable=True)
 
     users = relationship("UserActivities", back_populates="activity")
     activity_preferences = relationship("UserActivityPreferences", back_populates="activity")

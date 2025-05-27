@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import ARRAY, Column, Integer, String
 from app.database import Base
 from sqlalchemy.orm import relationship
 
@@ -10,7 +10,8 @@ class User(Base):
     lastname = Column(String(50), nullable=False)
     role = Column(String(50), nullable=False)
     password_hash = Column(String(50), nullable=False)
-    preference_person = Column(String(50))
+    preference_person = Column(ARRAY(String))
+    teaching_assistant = Column(String, nullable=True)
 
     activity_preferences = relationship("UserActivityPreferences", back_populates="user")
     activities = relationship("UserActivities", back_populates="user")

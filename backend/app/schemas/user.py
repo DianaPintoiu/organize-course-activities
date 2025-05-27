@@ -1,3 +1,4 @@
+from typing import List
 from pydantic import BaseModel
 
 class UserBase(BaseModel):
@@ -6,7 +7,8 @@ class UserBase(BaseModel):
     lastname: str
     role: str
     password_hash: str
-    preference_person: str | None = None
+    preference_person: List[str] | None = None
+    teaching_assistant: str | None = None
 
 class UserCreate(UserBase):
     pass
