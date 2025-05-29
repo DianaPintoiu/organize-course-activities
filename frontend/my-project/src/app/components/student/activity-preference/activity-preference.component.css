@@ -38,7 +38,7 @@
 
 .section-header {
   margin-bottom: 20px;
-  min-height: 120px; /* Fixed height to align both containers */
+  min-height: 140px; /* Increased fixed height to accommodate search bar and results info */
   display: flex;
   flex-direction: column;
 }
@@ -48,22 +48,24 @@
   color: #2c5aa0;
   margin-bottom: 15px;
   font-size: 1.5rem;
+  margin-top: 0; /* Ensure consistent top margin */
 }
 
 .drag-hint {
   color: #666;
   font-size: 0.9rem;
-  margin: 8px 0 0 0; /* Add top margin to match search results info */
+  margin: 0; /* Remove margins for consistent spacing */
   font-style: italic;
+  line-height: 1.2;
 }
 
 /* Search Bar Styles */
 .search-container {
-  margin-bottom: 20px;
   flex: 1; /* Take up remaining space in section-header */
   display: flex;
   flex-direction: column;
   justify-content: flex-end; /* Push search to bottom of available space */
+  min-height: 80px; /* Reserve space for search input and potential results info */
 }
 
 .search-input-wrapper {
@@ -133,6 +135,15 @@
   font-size: 0.875rem;
   color: #666;
   font-style: italic;
+  min-height: 20px; /* Reserve space even when not shown */
+}
+
+.preferences-header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 80px; /* Match search container height */
 }
 
 /* Fixed Height Scrollable Containers - Force scrollbars to show */
@@ -332,15 +343,16 @@
   background: #c82333;
 }
 
-/* Empty State for Selected Activities */
-.selected-activities-empty {
+/* Empty State for Selected Activities - SAME HEIGHT AS SCROLLABLE CONTAINER */
+.selected-activities-empty .empty-message {
   background: white;
   border-radius: 8px;
   padding: 40px 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   text-align: center;
-  height: 500px; /* Same height as other containers */
+  height: 500px; /* Same height as scrollable containers */
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   border: 2px solid #e9ecef;
@@ -486,7 +498,7 @@
   /* Reduce height on mobile for better fit */
   .activity-grid-container,
   .selected-activities-container,
-  .selected-activities-empty {
+  .selected-activities-empty .empty-message {
     height: 350px;
   }
 
@@ -515,6 +527,15 @@
     grid-template-columns: 1fr;
     gap: 4px;
   }
+
+  .section-header {
+    min-height: 120px; /* Reduce header height on mobile */
+  }
+
+  .search-container,
+  .preferences-header-content {
+    min-height: 60px; /* Reduce on mobile */
+  }
 }
 
 /* Force scrollbars for all browsers */
@@ -530,12 +551,4 @@
   .selected-activities-container {
     border-right: 12px solid #f1f1f1;
   }
-}
-
-.preferences-header-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-bottom: 20px; /* Match search container margin-bottom */
 }

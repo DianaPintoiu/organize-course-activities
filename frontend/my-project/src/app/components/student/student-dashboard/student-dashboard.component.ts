@@ -1,6 +1,8 @@
 import { Component, type OnInit } from "@angular/core"
 import { Router } from "@angular/router"
 import { CommonModule } from "@angular/common"
+import type { Student } from "../../../models/interfaces"
+import { ApiService } from "../../../services/api.service"
 
 @Component({
   selector: "app-student-dashboard",
@@ -12,14 +14,34 @@ import { CommonModule } from "@angular/common"
 export class StudentDashboardComponent implements OnInit {
   studentName = "Student"
   completedSteps: boolean[] = [false, false, false, false]
+  // Mock student id
+  // TODO: Replace with actual student id from authentication service or route params
+  student_id = 49
+  student: {} = {}
 
-  constructor(private router: Router) {
-    console.log("StudentDashboardComponent constructor called")
-  }
+  constructor(
+    private apiService: ApiService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     console.log("StudentDashboardComponent ngOnInit called")
     this.checkCompletedSteps()
+    this.getStudentbyId()
+  }
+
+  getStudentbyId(): void {
+    this.apiService.getStudentById(this.student_id).subscribe({
+      next: (student) => {
+        this.student = student
+        localStorage.setItem("student", JSON.stringify(this.student))
+        console.log("Student data saved to localStorage:", localStorage)
+        console.log("Student data loaded:", this.student)
+      },
+      error: (error) => {
+        console.error("Error loading student data:", error)
+      },
+    })
   }
   
   get completedCount(): number {

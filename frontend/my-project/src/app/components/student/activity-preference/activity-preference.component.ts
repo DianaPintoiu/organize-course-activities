@@ -42,7 +42,7 @@ export class ActivityPreferenceComponent implements OnInit {
         if (ta) {
           console.log("Here")
           this.availableActivities = activities.filter(
-            (activity) => activity.type === "lab" && activity.teaching_assistant == ta,
+            (activity) => (activity.type === "lab" && activity.teaching_assistant == ta) || activity.type === "curs" ,
           )
         } else {
           this.availableActivities = activities
@@ -120,14 +120,18 @@ export class ActivityPreferenceComponent implements OnInit {
         this.submitAllPreferences()
   }
   private submitAllPreferences(): void {
+    const studentId = JSON.parse(localStorage.getItem("student") || "{}").user_id
     const allPreferences = {
       preferences: JSON.parse(localStorage.getItem("selectedPreferences") || "[]"),
-      activities: JSON.parse(localStorage.getItem("selectedActivities") || "[]"),
+      activities: this.selectedActivities.map(a => ({
+        activity_id: a.activity_id,
+        activity_score: a.activity_score
+      })),
       ...JSON.parse(localStorage.getItem("personPreferences") || "{}"),
     }
     console.log("Submitting all preferences:", allPreferences)
 
-    this.apiService.submitStudentPreferences(allPreferences).subscribe({
+    this.apiService.submitStudentPreferences(allPreferences, studentId).subscribe({
       next: () => {
         alert("Preferences submitted successfully!")
         this.router.navigate(["/student/assigned-activities"])

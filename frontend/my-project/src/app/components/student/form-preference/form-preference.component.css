@@ -38,8 +38,7 @@
 
 .section-header {
   margin-bottom: 20px;
-  min-height: 80px;
-  /* Fixed height to align both containers */
+  min-height: 100px; /* Increased fixed height to accommodate both title and hint */
   display: flex;
   flex-direction: column;
 }
@@ -49,28 +48,34 @@
   color: #2c5aa0;
   margin-bottom: 15px;
   font-size: 1.5rem;
+  margin-top: 0; /* Ensure consistent top margin */
+}
+
+.preferences-header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .drag-hint {
   color: #666;
   font-size: 0.9rem;
-  margin: 8px 0 0 0;
+  margin: 0; /* Remove all margins for consistent spacing */
   font-style: italic;
+  line-height: 1.2;
 }
 
 /* Scrollable containers for preferences */
 .preference-grid-container {
-  height: 500px;
-  /* Fixed height */
-  overflow-y: scroll !important;
-  /* Force scrollbar to always show */
+  height: 500px; /* Fixed height */
+  overflow-y: scroll !important; /* Force scrollbar to always show */
   overflow-x: hidden;
   border: 2px solid #e9ecef;
   border-radius: 8px;
   background: #fff;
   padding: 15px;
-  padding-right: 5px;
-  /* Less padding on right for scrollbar */
+  padding-right: 5px; /* Less padding on right for scrollbar */
 }
 
 /* Force scrollbar visibility for WebKit browsers */
@@ -98,8 +103,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 15px;
-  min-height: 600px;
-  /* Ensure content is taller than container */
+  min-height: 600px; /* Ensure content is taller than container */
 }
 
 .preference-card {
@@ -111,8 +115,7 @@
   transition: all 0.3s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   flex-shrink: 0;
-  min-height: 100px;
-  /* Minimum height for each card */
+  min-height: 100px; /* Minimum height for each card */
 }
 
 .preference-card:hover {
@@ -142,13 +145,10 @@
 
 /* Selected preferences scrollable container */
 .selected-preferences-container {
-  height: 500px;
-  /* Same height as preference-grid-container */
-  overflow-y: scroll !important;
-  /* Force scrollbar to always show */
+  height: 500px; /* Same height as preference-grid-container */
+  overflow-y: scroll !important; /* Force scrollbar to always show */
   overflow-x: hidden;
-  padding-right: 5px;
-  /* Less padding on right for scrollbar */
+  padding-right: 5px; /* Less padding on right for scrollbar */
 }
 
 .selected-preferences-container::-webkit-scrollbar {
@@ -177,8 +177,7 @@
   padding: 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   border: 2px solid #e9ecef;
-  min-height: 600px;
-  /* Ensure content is taller than container */
+  min-height: 600px; /* Ensure content is taller than container */
 }
 
 .selected-preference-item {
@@ -192,8 +191,7 @@
   cursor: move;
   transition: all 0.3s ease;
   flex-shrink: 0;
-  min-height: 60px;
-  /* Minimum height for each item */
+  min-height: 60px; /* Minimum height for each item */
 }
 
 .selected-preference-item:hover {
@@ -245,16 +243,16 @@
   background: #c82333;
 }
 
-/* Empty State for Selected Preferences */
-.selected-preferences-empty {
+/* Empty State for Selected Preferences - SAME HEIGHT AS SCROLLABLE CONTAINER */
+.selected-preferences-empty .empty-message {
   background: white;
   border-radius: 8px;
   padding: 40px 20px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   text-align: center;
-  height: 500px;
-  /* Same height as other containers */
+  height: 500px; /* Same height as scrollable containers */
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   border: 2px solid #e9ecef;
@@ -306,15 +304,6 @@
   font-size: 1.2rem;
 }
 
-.preferences-header-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding-bottom: 20px;
-  /* Match section margin-bottom */
-}
-
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .preference-container {
@@ -329,14 +318,13 @@
   /* Reduce height on mobile for better fit */
   .preference-grid-container,
   .selected-preferences-container,
-  .selected-preferences-empty {
+  .selected-preferences-empty .empty-message {
     height: 350px;
   }
 
   .preference-grid,
   .preference-list {
-    min-height: 400px;
-    /* Ensure scrolling on mobile too */
+    min-height: 400px; /* Ensure scrolling on mobile too */
   }
 
   .preference-grid {
@@ -346,20 +334,21 @@
   .header h1 {
     font-size: 2rem;
   }
+
+  .section-header {
+    min-height: 80px; /* Reduce header height on mobile */
+  }
 }
 
 /* Force scrollbars for all browsers */
 .preference-grid-container,
 .selected-preferences-container {
-  scrollbar-width: auto !important;
-  /* Firefox */
-  scrollbar-color: #888 #f1f1f1 !important;
-  /* Firefox */
+  scrollbar-width: auto !important; /* Firefox */
+  scrollbar-color: #888 #f1f1f1 !important; /* Firefox */
 }
 
 /* Additional fallback for browsers that don't support webkit scrollbar */
 @supports not selector(::-webkit-scrollbar) {
-
   .preference-grid-container,
   .selected-preferences-container {
     border-right: 12px solid #f1f1f1;

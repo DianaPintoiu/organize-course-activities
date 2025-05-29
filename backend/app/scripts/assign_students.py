@@ -132,14 +132,14 @@ def run_ifs_assignment(db: Session):
             if not aid or not dt:
                 continue
 
-        friend_emails = student_lookup[uid].preference_person or []
         friend_ids = []
-        for email in friend_emails:
-            for sid in student_ids:
-                if student_lookup[sid].email == email:
-                    friend_ids.append(sid)
-                    break
-
+        for val in (student_lookup[uid].preference_person or []):
+            try:
+                fid = int(val)
+                if fid != uid:
+                    friend_ids.append(fid)
+            except (ValueError, TypeError):
+                continue
         assigned_group = []
         if (
             activity_data[aid]["multi_user_allowed"]

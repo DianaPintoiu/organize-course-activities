@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Body, Depends
 from sqlalchemy.orm import Session
 from app.database import SessionLocal
 from app.schemas.user import UserCreate, UserOut
@@ -7,6 +7,7 @@ from app.models.activity import Activities
 from app.models.user_activity_preferences import UserActivityPreferences
 from app.models.user_form_preferences import UserFormPreference
 from app.models.form_preferences import FormPreference
+from app.schemas.preferences import PreferenceSubmission
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -32,6 +33,26 @@ def get_tas(db: Session = Depends(get_db)):
 @router.get("/students")
 def get_tas(db: Session = Depends(get_db)):
     return crud_user.get_student_users(db)
+
+# get student by id
+@router.get("/students/{user_id}", response_model=UserOut)
+def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
+    user = crud_user.get_user_by_id(db, user_id)
+    if not user:
+        return {"message": "User not found"}
+    return user
+
+# get all student preferences including activities, forms, person and ta from frontend
+@router.post("/student/submit-preferences/{user_id}")
+def post_student_preferences(
+    user_id: int,
+    payload: PreferenceSubmission = Body(...),
+    db: Session = Depends(get_db)
+):
+    result = crud_user.save_student_preferences(db, user_id, payload)
+    if not result:
+        return {"message": "User not found"}
+    return {"message": "Preferences submitted successfully"}
 
 @router.get("/{user_id}/preferences")
 def get_user_preferences(user_id: int, db: Session = Depends(get_db)):
