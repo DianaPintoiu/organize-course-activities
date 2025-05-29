@@ -11,6 +11,7 @@ import { AssignedActivitiesComponent } from "./components/student/assigned-activ
 import { ProfessorDashboardComponent } from "./components/professor/professor-dashboard/professor-dashboard.component"
 import { CreateActivityComponent } from "./components/professor/create-activity/create-activity.component"
 import { ActivityCalendarComponent } from "./components/professor/activity-calendar/activity-calendar.component"
+import { CreatePreferencesComponent } from "./components/professor/create-preferences/create-preferences.component"
 
 export const routes: Routes = [
   // Default redirect to student dashboard
@@ -26,6 +27,7 @@ export const routes: Routes = [
   // Professor Routes
   { path: "professor", component: ProfessorDashboardComponent },
   { path: "professor/create-activity", component: CreateActivityComponent },
+  { path: "professor/create-preferences", component: CreatePreferencesComponent },
   { path: "professor/calendar", component: ActivityCalendarComponent },
 
   // Wildcard route - must be last

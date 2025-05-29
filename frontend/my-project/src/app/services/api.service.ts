@@ -16,6 +16,27 @@ export class ApiService {
     return this.http.get<Preference[]>(`${this.baseUrl}/form-preferences`);
   }
 
+  getFormPreferencebyActivity(activity_id: number): Observable<Preference> {
+    console.log("Fetching preference with ID:", activity_id)
+    return this.http.get<Preference>(`${this.baseUrl}/form-preferences/${activity_id}`);
+  }
+
+  createFormPreference(preference: any): Observable<Preference> {
+    console.log("Creating preference:", preference)
+    return this.http.post<Preference>(`${this.baseUrl}/form-preferences`, preference);
+  }
+
+  updateFormPreference(preference: Preference): Observable<Preference> {
+    console.log("Updating preference:", preference)
+
+    return this.http.put<Preference>(`${this.baseUrl}/form-preferences/${preference.form_preferences_id}`, preference);
+  }
+
+  deleteFormPreference(preferenceId: number): Observable<any> {
+    console.log("Deleting preference:", preferenceId)
+    return this.http.delete(`${this.baseUrl}/form-preferences/${preferenceId}`);
+  }
+
   getActivities(): Observable<Activity[]> {
     return this.http.get<Activity[]>(`${this.baseUrl}/activities`);
   }

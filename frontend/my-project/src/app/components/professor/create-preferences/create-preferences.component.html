@@ -1,0 +1,110 @@
+<div class="create-preferences-container">
+    <div class="header">
+      <h1>Manage Student Preferences</h1>
+      <p>Create and manage preferences that students can choose from for each activity</p>
+    </div>
+  
+    <div class="content">
+      <!-- Preference Form -->
+      <div class="form-section">
+        <h2>{{ editingPreference ? 'Edit Preference' : 'Create New Preference' }}</h2>
+        
+        <form [formGroup]="preferenceForm" (ngSubmit)="onSubmit()" class="preference-form">
+          <div class="form-group">
+            <label for="activity_id">Select Activity *</label>
+            <select 
+              id="activity_id" 
+              formControlName="activity_id"
+              [class.error]="isFieldInvalid('activity_id')">
+              <option value="">Choose an activity</option>
+              <option *ngFor="let activity of activities" [value]="activity.activity_id">
+                {{ activity.name }} ({{ activity.type }})
+              </option>
+            </select>
+            <div class="error-message" *ngIf="isFieldInvalid('activity_id')">
+              Please select an activity
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label for="text">Preference Description *</label>
+            <textarea 
+              id="text" 
+              formControlName="text"
+              [class.error]="isFieldInvalid('text')"
+              placeholder="Enter a detailed description of this preference option..."
+              rows="4"></textarea>
+            <div class="error-message" *ngIf="isFieldInvalid('text')">
+              Description must be at least 10 characters long
+            </div>
+            <div class="helper-text">
+              This description will help students understand what this preference option means.
+            </div>
+          </div>
+  
+          <div class="form-actions">
+            <button type="button" class="cancel-btn" (click)="resetForm()" *ngIf="editingPreference">
+              Cancel
+            </button>
+            <button type="submit" class="submit-btn">
+              {{ editingPreference ? 'Update Preference' : 'Create Preference' }}
+            </button>
+          </div>
+        </form>
+      </div>
+  
+      <!-- Preferences List -->
+      <div class="preferences-section">
+        <div class="section-header">
+          <h2>Created Preferences ({{ preferences.length }})</h2>
+        </div>
+  
+        <div class="preferences-by-activity" *ngIf="!loading && activities.length > 0">
+          <div *ngFor="let activity of activities" class="activity-group">
+            <h3 class="activity-title">
+              {{ activity.name }} 
+              <span class="activity-type">({{ activity.type }})</span>
+              <span class="preference-count">
+                {{ getPreferencesForActivity(activity.activity_id).length }} preferences
+              </span>
+            </h3>
+            
+            <div class="preferences-list">
+              <div 
+                *ngFor="let preference of getPreferencesForActivity(activity.activity_id)" 
+                class="preference-item">
+                <div class="preference-content">
+                  <p class="preference-description">{{ preference.text }}</p>
+                  <div class="preference-meta">
+                    <span class="preference-id">ID: {{ preference.form_preferences_id }}</span>
+                  </div>
+                </div>
+                <div class="preference-actions">
+                  <button class="edit-btn" (click)="editPreference(preference)">Edit</button>
+                  <button class="delete-btn" (click)="deletePreference(preference)">Delete</button>
+                </div>
+              </div>
+  
+              <div 
+                *ngIf="getPreferencesForActivity(activity.activity_id).length === 0" 
+                class="no-preferences">
+                <p>No preferences created for this activity yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <div class="empty-state" *ngIf="!loading && activities.length === 0">
+          <p>No activities available. Please create activities first before adding preferences.</p>
+          <button class="create-activity-btn" (click)="router.navigate(['/professor/create-activity'])">
+            Create Activities
+          </button>
+        </div>
+  
+        <div class="loading" *ngIf="loading">
+          <p>Loading activities and preferences...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  

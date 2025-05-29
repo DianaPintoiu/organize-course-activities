@@ -1,5 +1,6 @@
 export interface Preference {
-    form_preferences_id: string;
+    form_preferences_id: number;
+    activity_id: number;
     text: string;
   }
   
