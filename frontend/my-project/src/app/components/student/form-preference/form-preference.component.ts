@@ -66,6 +66,7 @@ export class FormPreferenceComponent implements OnInit {
 
     // Store preferences in local storage or service
     localStorage.setItem("selectedPreferences", JSON.stringify(this.selectedPreferences))
-    this.router.navigate(["/student/activities"])
+    console.log("Selected preferences:", this.selectedPreferences)
+    this.router.navigate(["student/person-preference"])
   }
 }

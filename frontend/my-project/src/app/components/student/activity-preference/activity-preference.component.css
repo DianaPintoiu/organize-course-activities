@@ -1,276 +1,541 @@
 .activity-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #f8f9fa;
-    min-height: 100vh;
-  }
-  
-  .header {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #2c5aa0;
-  }
-  
-  .header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-  }
-  
-  .header p {
-    font-size: 1.1rem;
-    color: #666;
-  }
-  
-  .content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-    margin-bottom: 30px;
-  }
-  
-  .available-activities h2,
-  .selected-activities h2 {
-    color: #2c5aa0;
-    margin-bottom: 20px;
-    font-size: 1.5rem;
-  }
-  
-  .activity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 15px;
-  }
-  
-  .activity-card {
-    background: white;
-    border: 2px solid #e9ecef;
-    border-radius: 8px;
-    padding: 20px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  }
-  
-  .activity-card:hover {
-    border-color: #2c5aa0;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-  }
-  
-  .activity-card.selected {
-    border-color: #2c5aa0;
-    background-color: #e3f2fd;
-  }
-  
-  .activity-card h3 {
-    margin: 0 0 10px 0;
-    color: #2c5aa0;
-    font-size: 1.3rem;
-  }
-  
-  .description {
-    margin: 0 0 15px 0;
-    color: #666;
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
-  
-  .activity-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  
-  .detail {
-    font-size: 0.85rem;
-    color: #555;
-  }
-  
-  .activity-list {
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  }
-  
-  .selected-activity-item {
-    display: flex;
-    align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c5aa0;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.available-activities,
+.selected-activities,
+.selected-activities-empty {
+  display: flex;
+  flex-direction: column;
+}
+
+.section-header {
+  margin-bottom: 20px;
+  min-height: 120px; /* Fixed height to align both containers */
+  display: flex;
+  flex-direction: column;
+}
+
+.available-activities h2,
+.selected-activities h2 {
+  color: #2c5aa0;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.drag-hint {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 8px 0 0 0; /* Add top margin to match search results info */
+  font-style: italic;
+}
+
+/* Search Bar Styles */
+.search-container {
+  margin-bottom: 20px;
+  flex: 1; /* Take up remaining space in section-header */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* Push search to bottom of available space */
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  background-color: #fff;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #2c5aa0;
+  box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.clear-search-btn:hover {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.clear-search-btn-large {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  margin-top: 15px;
+}
+
+.clear-search-btn-large:hover {
+  background: #5a6268;
+}
+
+.search-results-info {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* Fixed Height Scrollable Containers - Force scrollbars to show */
+.activity-grid-container {
+  height: 500px; /* Fixed height */
+  overflow-y: scroll !important; /* Force scrollbar to always show */
+  overflow-x: hidden;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  background: #fff;
+  padding: 15px;
+  padding-right: 5px; /* Less padding on right for scrollbar */
+}
+
+/* Force scrollbar visibility for WebKit browsers */
+.activity-grid-container::-webkit-scrollbar {
+  width: 12px !important;
+  background-color: #f1f1f1;
+}
+
+.activity-grid-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.activity-grid-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 6px;
+  border: 2px solid #f1f1f1;
+}
+
+.activity-grid-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.activity-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 600px; /* Ensure content is taller than container */
+}
+
+.activity-card {
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  min-height: 120px; /* Minimum height for each card */
+}
+
+.activity-card:hover {
+  border-color: #2c5aa0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.activity-card.selected {
+  border-color: #2c5aa0;
+  background-color: #e3f2fd;
+}
+
+.activity-card h3 {
+  margin: 0 0 10px 0;
+  color: #2c5aa0;
+  font-size: 1.3rem;
+}
+
+.description {
+  margin: 0 0 15px 0;
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.activity-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.detail {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Selected Activities Scrollable Container - Same settings */
+.selected-activities-container {
+  height: 500px; /* Same height as activity-grid-container */
+  overflow-y: scroll !important; /* Force scrollbar to always show */
+  overflow-x: hidden;
+  padding-right: 5px; /* Less padding on right for scrollbar */
+}
+
+.selected-activities-container::-webkit-scrollbar {
+  width: 12px !important;
+  background-color: #f1f1f1;
+}
+
+.selected-activities-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 6px;
+}
+
+.selected-activities-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 6px;
+  border: 2px solid #f1f1f1;
+}
+
+.selected-activities-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.activity-list {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e9ecef;
+  min-height: 600px; /* Ensure content is taller than container */
+}
+
+.selected-activity-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  cursor: move;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  min-height: 60px; /* Minimum height for each item */
+}
+
+.selected-activity-item:hover {
+  background: #e9ecef;
+}
+
+.selected-activity-item:last-child {
+  margin-bottom: 0;
+}
+
+.order-number {
+  background: #2c5aa0;
+  color: white;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.activity-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.activity-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.activity-type {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.remove-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+
+.remove-btn:hover {
+  background: #c82333;
+}
+
+/* Empty State for Selected Activities */
+.selected-activities-empty {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  height: 500px; /* Same height as other containers */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #e9ecef;
+}
+
+.empty-message h3 {
+  color: #2c5aa0;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.empty-message p {
+  color: #666;
+  margin: 0;
+  font-style: italic;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+}
+
+.actions {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.confirm-btn {
+  background: #2c5aa0;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.confirm-btn:hover:not(:disabled) {
+  background: #1e3d72;
+}
+
+.confirm-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.loading {
+  text-align: center;
+  padding: 50px;
+  color: #666;
+  font-size: 1.2rem;
+}
+
+/* Dialog Styles */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.dialog h3 {
+  color: #2c5aa0;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.dialog p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.selected-summary {
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 15px;
+  margin-bottom: 25px;
+  text-align: left;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.summary-item {
+  padding: 5px 0;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .activity-container {
     padding: 15px;
-    margin-bottom: 10px;
-    background: #f8f9fa;
-    border: 1px solid #e9ecef;
-    border-radius: 6px;
-    cursor: move;
-    transition: all 0.3s ease;
   }
-  
-  .selected-activity-item:hover {
-    background: #e9ecef;
+
+  .content {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  
-  .order-number {
-    background: #2c5aa0;
-    color: white;
-    border-radius: 50%;
-    width: 30px;
-    height: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 15px;
-    font-weight: bold;
+
+  /* Reduce height on mobile for better fit */
+  .activity-grid-container,
+  .selected-activities-container,
+  .selected-activities-empty {
+    height: 350px;
   }
-  
-  .activity-info {
-    flex: 1;
-    display: flex;
+
+  .activity-grid,
+  .activity-list {
+    min-height: 400px; /* Ensure scrolling on mobile too */
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .dialog {
+    padding: 20px;
+  }
+
+  .dialog-actions {
     flex-direction: column;
   }
-  
-  .activity-name {
-    font-weight: 500;
-    color: #333;
-    margin-bottom: 4px;
+
+  .search-input {
+    font-size: 16px; /* Prevents zoom on iOS */
   }
-  
-  .activity-type {
-    font-size: 0.85rem;
-    color: #666;
+
+  .activity-details {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
-  
-  .remove-btn {
-    background: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    width: 25px;
-    height: 25px;
-    cursor: pointer;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+}
+
+/* Force scrollbars for all browsers */
+.activity-grid-container,
+.selected-activities-container {
+  scrollbar-width: auto !important; /* Firefox */
+  scrollbar-color: #888 #f1f1f1 !important; /* Firefox */
+}
+
+/* Additional fallback for browsers that don't support webkit scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  .activity-grid-container,
+  .selected-activities-container {
+    border-right: 12px solid #f1f1f1;
   }
-  
-  .remove-btn:hover {
-    background: #c82333;
-  }
-  
-  .actions {
-    grid-column: 1 / -1;
-    text-align: center;
-  }
-  
-  .confirm-btn {
-    background: #2c5aa0;
-    color: white;
-    border: none;
-    padding: 15px 40px;
-    border-radius: 8px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-  }
-  
-  .confirm-btn:hover:not(:disabled) {
-    background: #1e3d72;
-  }
-  
-  .confirm-btn:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-  }
-  
-  .loading {
-    text-align: center;
-    padding: 50px;
-    color: #666;
-    font-size: 1.2rem;
-  }
-  
-  /* Dialog Styles */
-  .dialog-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-  }
-  
-  .dialog {
-    background: white;
-    border-radius: 8px;
-    padding: 30px;
-    max-width: 400px;
-    width: 90%;
-    text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  }
-  
-  .dialog h3 {
-    color: #2c5aa0;
-    margin-bottom: 15px;
-    font-size: 1.5rem;
-  }
-  
-  .dialog p {
-    color: #666;
-    margin-bottom: 25px;
-    line-height: 1.5;
-  }
-  
-  .dialog-actions {
-    display: flex;
-    gap: 15px;
-    justify-content: center;
-  }
-  
-  .cancel-btn {
-    background: #6c757d;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 500;
-  }
-  
-  .cancel-btn:hover {
-    background: #5a6268;
-  }
-  
-  /* Mobile Responsive */
-  @media (max-width: 768px) {
-    .content {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    
-    .activity-grid {
-      grid-template-columns: 1fr;
-    }
-    
-    .header h1 {
-      font-size: 2rem;
-    }
-    
-    .activity-container {
-      padding: 15px;
-    }
-    
-    .dialog {
-      padding: 20px;
-    }
-    
-    .dialog-actions {
-      flex-direction: column;
-    }
-  }
+}
+
+.preferences-header-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 20px; /* Match search container margin-bottom */
+}

@@ -28,15 +28,15 @@ export class StudentDashboardComponent implements OnInit {
 
   checkCompletedSteps(): void {
     this.completedSteps[0] = !!localStorage.getItem("selectedPreferences")
-    this.completedSteps[1] = !!localStorage.getItem("selectedActivities")
-    this.completedSteps[2] = !!localStorage.getItem("personPreferences")
+    this.completedSteps[1] = !!localStorage.getItem("personPreferences")
+    this.completedSteps[2] = !!localStorage.getItem("selectedActivities")
   }
 
   navigateToStep(step: number): void {
     const routes = [
       "/student/preferences",
-      "/student/activities",
       "/student/person-preference",
+      "/student/activities",
       "/student/assigned-activities",
     ]
 

@@ -13,7 +13,7 @@ class ActivityBase(BaseModel):
     min_no_of_activities: int | None = None
     max_no_of_activities: int | None = None
     type: str  # required field ("curs" or "lab")
-    teaching_assistant: str | None = None
+    teaching_assistant: int | None = None
 
 class ActivityCreate(ActivityBase):
     pass

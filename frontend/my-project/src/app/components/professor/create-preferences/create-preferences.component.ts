@@ -17,8 +17,10 @@ export class CreatePreferencesComponent implements OnInit {
   preferenceForm: FormGroup
   activities: Activity[] = []
   preferences: Preference[] = []
+  filteredActivities: Activity[] = []
   loading = false
   editingPreference: Preference | null = null
+  searchTerm = ""
 
   constructor(
     private fb: FormBuilder,
@@ -26,8 +28,8 @@ export class CreatePreferencesComponent implements OnInit {
     public router: Router,
   ) {
     this.preferenceForm = this.fb.group({
-      description: ["", [Validators.required, Validators.minLength(10)]],
-      activityId: ["", [Validators.required]],
+      activity_id: ["", Validators.required],
+      text: ["", [Validators.required, Validators.minLength(10)]],
     })
   }
 
@@ -41,6 +43,7 @@ export class CreatePreferencesComponent implements OnInit {
     this.apiService.getActivities().subscribe({
       next: (activities) => {
         this.activities = activities
+        this.filteredActivities = activities // Initialize filtered activities
         this.loading = false
       },
       error: (error) => {
@@ -59,6 +62,29 @@ export class CreatePreferencesComponent implements OnInit {
         console.error("Error loading preferences:", error)
       },
     })
+  }
+
+  onSearchChange(event: Event): void {
+    const target = event.target as HTMLInputElement
+    this.searchTerm = target.value.toLowerCase()
+    this.filterActivities()
+  }
+
+  filterActivities(): void {
+    if (!this.searchTerm.trim()) {
+      this.filteredActivities = this.activities
+    } else {
+      this.filteredActivities = this.activities.filter(
+        (activity) =>
+          activity.name.toLowerCase().includes(this.searchTerm) ||
+          activity.type.toLowerCase().includes(this.searchTerm),
+      )
+    }
+  }
+
+  clearSearch(): void {
+    this.searchTerm = ""
+    this.filteredActivities = this.activities
   }
 
   onSubmit(): void {
@@ -145,7 +171,14 @@ export class CreatePreferencesComponent implements OnInit {
   }
 
   getPreferencesForActivity(activity_id: number): Preference[] {
-    return this.preferences.filter((p) => (p as any).activity_id === activity_id)
+    const filtered = this.preferences.filter((p) => (p as any).activity_id === activity_id)
+    return filtered
+  }
+
+  getTotalPreferencesCount(): number {
+    return this.filteredActivities.reduce((total, activity) => {
+      return total + this.getPreferencesForActivity(activity.activity_id).length
+    }, 0)
   }
 
   private markFormGroupTouched(): void {

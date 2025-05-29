@@ -19,13 +19,14 @@
       </div>
     </div>
 
+
     <div class="step-card" 
          [class]="getStepStatus(1)"
          (click)="navigateToStep(1)">
       <div class="step-number">2</div>
       <div class="step-content">
-        <h3>Activity Preferences</h3>
-        <p>Select and order your preferred activities</p>
+        <h3>Person & TA Preferences</h3>
+        <p>Choose people to work with and select a TA</p>
         <div class="step-status">
           <span *ngIf="completedSteps[1]" class="status-completed">✓ Completed</span>
           <span *ngIf="!completedSteps[1]" class="status-pending">Pending</span>
@@ -38,8 +39,8 @@
          (click)="navigateToStep(2)">
       <div class="step-number">3</div>
       <div class="step-content">
-        <h3>Person & TA Preferences</h3>
-        <p>Choose people to work with and select a TA</p>
+        <h3>Activity Preferences</h3>
+        <p>Select and order your preferred activities</p>
         <div class="step-status">
           <span *ngIf="completedSteps[2]" class="status-completed">✓ Completed</span>
           <span *ngIf="!completedSteps[2]" class="status-pending">Pending</span>

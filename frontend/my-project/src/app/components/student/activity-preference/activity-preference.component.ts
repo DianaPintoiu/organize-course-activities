@@ -5,6 +5,7 @@ import { DragDropModule, type CdkDragDrop, moveItemInArray } from "@angular/cdk/
 import { ApiService } from "../../../services/api.service"
 import type { Activity } from "../../../models/interfaces"
 
+
 @Component({
   selector: "app-activity-preference",
   standalone: true,
@@ -14,9 +15,11 @@ import type { Activity } from "../../../models/interfaces"
 })
 export class ActivityPreferenceComponent implements OnInit {
   availableActivities: Activity[] = []
+  filteredActivities: Activity[] = []
   selectedActivities: Activity[] = []
   loading = false
   showConfirmDialog = false
+  searchTerm = ""
 
   constructor(
     private apiService: ApiService,
@@ -31,7 +34,20 @@ export class ActivityPreferenceComponent implements OnInit {
     this.loading = true
     this.apiService.getActivities().subscribe({
       next: (activities) => {
-        this.availableActivities = activities
+        // constraint for lab activities, 
+        // only show lab activities that have the same TA as the logged-in user
+        const personPreferences = JSON.parse(localStorage.getItem("personPreferences") || "{}")
+        const ta = personPreferences.teachingAssistant 
+        console.log("Teaching Assistant ID:", ta) 
+        if (ta) {
+          console.log("Here")
+          this.availableActivities = activities.filter(
+            (activity) => activity.type === "lab" && activity.teaching_assistant == ta,
+          )
+        } else {
+          this.availableActivities = activities
+        }
+        this.filteredActivities = activities // Initialize filtered activities
         this.loading = false
         console.log("Activities loaded:", this.availableActivities)
       },
@@ -40,6 +56,30 @@ export class ActivityPreferenceComponent implements OnInit {
         this.loading = false
       },
     })
+  }
+
+  onSearchChange(event: Event): void {
+    const target = event.target as HTMLInputElement
+    this.searchTerm = target.value.toLowerCase()
+    this.filterActivities()
+  }
+
+  filterActivities(): void {
+    if (!this.searchTerm.trim()) {
+      this.filteredActivities = this.availableActivities
+    } else {
+      this.filteredActivities = this.availableActivities.filter(
+        (activity) =>
+          activity.name.toLowerCase().includes(this.searchTerm) ||
+          activity.type.toLowerCase().includes(this.searchTerm) ||
+          (activity.description && activity.description.toLowerCase().includes(this.searchTerm)),
+      )
+    }
+  }
+
+  clearSearch(): void {
+    this.searchTerm = ""
+    this.filteredActivities = this.availableActivities
   }
 
   toggleActivity(activity: Activity): void {
@@ -74,7 +114,28 @@ export class ActivityPreferenceComponent implements OnInit {
   confirmSelection(): void {
     // Store activities in local storage or service
     localStorage.setItem("selectedActivities", JSON.stringify(this.selectedActivities))
+    console.log("Selected activities:", this.selectedActivities)
     this.showConfirmDialog = false
-    this.router.navigate(["/student/person-preference"])
+        // Submit all preferences to backend
+        this.submitAllPreferences()
+  }
+  private submitAllPreferences(): void {
+    const allPreferences = {
+      preferences: JSON.parse(localStorage.getItem("selectedPreferences") || "[]"),
+      activities: JSON.parse(localStorage.getItem("selectedActivities") || "[]"),
+      ...JSON.parse(localStorage.getItem("personPreferences") || "{}"),
+    }
+    console.log("Submitting all preferences:", allPreferences)
+
+    this.apiService.submitStudentPreferences(allPreferences).subscribe({
+      next: () => {
+        alert("Preferences submitted successfully!")
+        this.router.navigate(["/student/assigned-activities"])
+      },
+      error: (error) => {
+        console.error("Error submitting preferences:", error)
+        alert("Error submitting preferences. Please try again.")
+      },
+    })
   }
 }

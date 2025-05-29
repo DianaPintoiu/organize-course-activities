@@ -1,12 +1,20 @@
 <div class="preference-container">
-    <div class="header">
-      <h1>Select Your Preferences</h1>
-      <p>Choose and order your preferences for activities</p>
-    </div>
-  
-    <div class="content" *ngIf="!loading">
-      <div class="available-preferences">
+  <div class="header">
+    <h1>Select Your Preferences</h1>
+    <p>Choose and order your preferences for activities</p>
+  </div>
+
+  <div class="content" *ngIf="!loading">
+    <div class="available-preferences">
+      <div class="section-header">
         <h2>Available Preferences</h2>
+        <div class="preferences-header-content">
+          <!-- Empty space to match right side structure -->
+        </div>
+      </div>
+
+      <!-- Scrollable Preference Grid -->
+      <div class="preference-grid-container">
         <div class="preference-grid">
           <div 
             *ngFor="let preference of availablePreferences" 
@@ -17,9 +25,18 @@
           </div>
         </div>
       </div>
-  
-      <div class="selected-preferences" *ngIf="selectedPreferences.length > 0">
-        <h2>Your Selected Preferences (Drag to reorder)</h2>
+    </div>
+
+    <div class="selected-preferences" *ngIf="selectedPreferences.length > 0">
+      <div class="section-header">
+        <h2>Your Selected Preferences ({{ selectedPreferences.length }})</h2>
+        <div class="preferences-header-content">
+          <p class="drag-hint">Drag to reorder by preference</p>
+        </div>
+      </div>
+      
+      <!-- Scrollable Selected Preferences -->
+      <div class="selected-preferences-container">
         <div 
           cdkDropList 
           class="preference-list"
@@ -30,22 +47,38 @@
             cdkDrag>
             <span class="order-number">{{ i + 1 }}</span>
             <span class="preference-text">{{ preference.text }}</span>
-            <button class="remove-btn" (click)="togglePreference(preference)">×</button>
+            <button class="remove-btn" (click)="togglePreference(preference)" title="Remove preference">×</button>
           </div>
         </div>
       </div>
-  
-      <div class="actions">
-        <button 
-          class="lock-btn"
-          [disabled]="selectedPreferences.length === 0"
-          (click)="lockInPreferences()">
-          Lock In Preferences
-        </button>
+    </div>
+
+    <!-- Empty state for selected preferences -->
+    <div class="selected-preferences-empty" *ngIf="selectedPreferences.length === 0">
+      <div class="section-header">
+        <h2>Your Selected Preferences (0)</h2>
+        <div class="preferences-header-content">
+          <p class="drag-hint">Click on preferences from the left to add them to your selection</p>
+        </div>
+      </div>
+      
+      <div class="empty-message">
+        <h3>No Preferences Selected</h3>
+        <p>Click on preferences from the left to add them to your selection</p>
       </div>
     </div>
-  
-    <div class="loading" *ngIf="loading">
-      <p>Loading preferences...</p>
+
+    <div class="actions">
+      <button 
+        class="lock-btn"
+        [disabled]="selectedPreferences.length === 0"
+        (click)="lockInPreferences()">
+        Lock In Preferences ({{ selectedPreferences.length }} selected)
+      </button>
     </div>
   </div>
+
+  <div class="loading" *ngIf="loading">
+    <p>Loading preferences...</p>
+  </div>
+</div>

@@ -4,7 +4,7 @@ import { Router } from "@angular/router"
 import { CommonModule } from "@angular/common"
 import { ApiService } from "../../../services/api.service"
 import { HttpClientModule } from '@angular/common/http';
-import type { Activity } from "../../../models/interfaces"
+import type { Activity, TeachingAssistant } from "../../../models/interfaces"
 
 @Component({
   selector: "app-create-activity",
@@ -18,6 +18,7 @@ export class CreateActivityComponent implements OnInit {
   activities: Activity[] = []
   loading = false
   editingActivity: Activity | null = null
+  teachingAssistants: TeachingAssistant[] = []
 
   constructor(
     private fb: FormBuilder,
@@ -37,6 +38,7 @@ export class CreateActivityComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadActivities()
+    this.loadTeachingAssistants()
   }
 
   loadActivities(): void {
@@ -49,6 +51,18 @@ export class CreateActivityComponent implements OnInit {
       error: (error) => {
         console.error("Error loading activities:", error)
         this.loading = false
+      },
+    })
+  }
+
+  loadTeachingAssistants(): void {
+    this.apiService.getTeachingAssistants().subscribe({
+      next: (tas) => {
+        this.teachingAssistants = tas
+        console.log("Teaching assistants loaded:", this.teachingAssistants)
+      },
+      error: (error) => {
+        console.error("Error loading teaching assistants:", error)
       },
     })
   }
@@ -137,5 +151,11 @@ export class CreateActivityComponent implements OnInit {
   isFieldInvalid(fieldName: string): boolean {
     const field = this.activityForm.get(fieldName)
     return !!(field && field.invalid && field.touched)
+  }
+  getTeachingAssistantName(taId: number | undefined): string {
+    if (!taId) return "No TA assigned"
+    const ta = this.teachingAssistants.find((ta) => ta.user_id === taId)
+    if (!ta) return "Unknown TA"
+    return ta.firstname + " " + ta.lastname
   }
 }

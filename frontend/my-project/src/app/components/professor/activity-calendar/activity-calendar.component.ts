@@ -2,7 +2,7 @@ import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { FormsModule } from "@angular/forms"
 import { ApiService } from "../../../services/api.service"
-import type { Activity, CalendarEvent } from "../../../models/interfaces"
+import type { Activity, CalendarEvent, TeachingAssistant } from "../../../models/interfaces"
 
 @Component({
   selector: "app-activity-calendar",
@@ -20,12 +20,14 @@ export class ActivityCalendarComponent implements OnInit {
   currentDate = new Date()
   calendarDays: Date[] = []
   loading = false
+  teachingAssistants: TeachingAssistant[] = []
   activityDates: { [activity_id: string]: Date[] } = {}
 
   constructor(private apiService: ApiService) {}
 
   ngOnInit(): void {
     this.loadActivities()
+    this.loadTeachingAssistants()
     this.generateCalendarDays()
   }
 
@@ -58,6 +60,18 @@ export class ActivityCalendarComponent implements OnInit {
       error: (error) => {
         console.error("Error loading activities:", error)
         this.loading = false
+      },
+    })
+  }
+
+  loadTeachingAssistants(): void {
+    this.apiService.getTeachingAssistants().subscribe({
+      next: (tas) => {
+        this.teachingAssistants = tas
+        console.log("Teaching assistants loaded:", this.teachingAssistants)
+      },
+      error: (error) => {
+        console.error("Error loading teaching assistants:", error)
       },
     })
   }
@@ -208,5 +222,12 @@ export class ActivityCalendarComponent implements OnInit {
       year: "numeric",
       month: "long",
     })
+  }
+
+  getTeachingAssistantName(taId: number): string {
+    if (!taId) return "No TA assigned"
+    const ta = this.teachingAssistants.find((ta) => ta.user_id === taId)
+    if (!ta) return "Unknown TA"
+    return ta.firstname + " " + ta.lastname
   }
 }

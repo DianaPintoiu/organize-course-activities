@@ -104,27 +104,7 @@ export class PersonPreferenceComponent implements OnInit {
 
     // Store in local storage or submit to backend
     localStorage.setItem("personPreferences", JSON.stringify(preferences))
-
-    // Submit all preferences to backend
-    this.submitAllPreferences()
-  }
-
-  private submitAllPreferences(): void {
-    const allPreferences = {
-      preferences: JSON.parse(localStorage.getItem("selectedPreferences") || "[]"),
-      activities: JSON.parse(localStorage.getItem("selectedActivities") || "[]"),
-      ...JSON.parse(localStorage.getItem("personPreferences") || "{}"),
-    }
-
-    this.apiService.submitStudentPreferences(allPreferences).subscribe({
-      next: () => {
-        alert("Preferences submitted successfully!")
-        this.router.navigate(["/student/assigned-activities"])
-      },
-      error: (error) => {
-        console.error("Error submitting preferences:", error)
-        alert("Error submitting preferences. Please try again.")
-      },
-    })
+    console.log("Preferences saved:", preferences)
+    this.router.navigate(["student/activities"])
   }
 }

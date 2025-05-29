@@ -11,7 +11,7 @@ class User(Base):
     role = Column(String(50), nullable=False)
     password_hash = Column(String(50), nullable=False)
     preference_person = Column(ARRAY(String))
-    teaching_assistant = Column(String, nullable=True)
+    teaching_assistant = Column(Integer, nullable=True)
 
     activity_preferences = relationship("UserActivityPreferences", back_populates="user")
     activities = relationship("UserActivities", back_populates="user")

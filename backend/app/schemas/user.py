@@ -8,7 +8,7 @@ class UserBase(BaseModel):
     role: str
     password_hash: str
     preference_person: List[str] | None = None
-    teaching_assistant: str | None = None
+    teaching_assistant: int | None = None
 
 class UserCreate(UserBase):
     pass

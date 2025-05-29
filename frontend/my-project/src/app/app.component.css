@@ -48,19 +48,6 @@
     min-height: calc(100vh - 120px);
   }
   
-  .main-footer {
-    background: #343a40;
-    color: white;
-    text-align: center;
-    padding: 1rem;
-    margin-top: auto;
-  }
-  
-  .main-footer p {
-    margin: 0;
-    font-size: 0.9rem;
-  }
-  
   /* Mobile Responsive */
   @media (max-width: 768px) {
     .main-nav {

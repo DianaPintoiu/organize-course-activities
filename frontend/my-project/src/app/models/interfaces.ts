@@ -13,7 +13,7 @@ export interface Preference {
     activity_score: number;
     maxNumberOfActivities: number;
     type: string;
-    teaching_assistant: string;
+    teaching_assistant?: number;
     dates?: Date;
   }
   
@@ -25,7 +25,8 @@ export interface Preference {
   
   export interface TeachingAssistant {
     user_id: number;
-    name: string;
+    firstname: string;
+    lastname: string;
     email: string;
   }
   

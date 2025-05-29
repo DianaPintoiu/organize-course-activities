@@ -56,11 +56,55 @@
       <!-- Preferences List -->
       <div class="preferences-section">
         <div class="section-header">
-          <h2>Created Preferences ({{ preferences.length }})</h2>
+          <h2>Created Preferences ({{ getTotalPreferencesCount() }})</h2>
+          
+          <!-- Search Bar -->
+          <div class="search-container">
+            <div class="search-input-wrapper">
+              <input 
+                type="text" 
+                class="search-input"
+                placeholder="Search activities by name or type..."
+                [value]="searchTerm"
+                (input)="onSearchChange($event)">
+              <button 
+                *ngIf="searchTerm" 
+                class="clear-search-btn"
+                (click)="clearSearch()"
+                title="Clear search">
+                ✕
+              </button>
+            </div>
+            <div class="search-results-info" *ngIf="searchTerm">
+              Showing {{ filteredActivities.length }} of {{ activities.length }} activities
+            </div>
+          </div>
         </div>
   
-        <div class="preferences-by-activity" *ngIf="!loading && activities.length > 0">
-          <div *ngFor="let activity of activities" class="activity-group">
+        <!-- Loading State -->
+        <div class="loading" *ngIf="loading">
+          <p>Loading activities and preferences...</p>
+        </div>
+  
+        <!-- No Activities State -->
+        <div class="empty-state" *ngIf="!loading && activities.length === 0">
+          <p>No activities available. Please create activities first before adding preferences.</p>
+          <button class="create-activity-btn" (click)="router.navigate(['/professor/create-activity'])">
+            Create Activities
+          </button>
+        </div>
+  
+        <!-- No Search Results -->
+        <div class="empty-state" *ngIf="!loading && activities.length > 0 && filteredActivities.length === 0 && searchTerm">
+          <p>No activities found matching "{{ searchTerm }}"</p>
+          <button class="clear-search-btn-large" (click)="clearSearch()">
+            Clear Search
+          </button>
+        </div>
+  
+        <!-- Activities with Preferences -->
+        <div class="preferences-by-activity" *ngIf="!loading && filteredActivities.length > 0">
+          <div *ngFor="let activity of filteredActivities" class="activity-group">
             <h3 class="activity-title">
               {{ activity.name }} 
               <span class="activity-type">({{ activity.type }})</span>
@@ -70,11 +114,12 @@
             </h3>
             
             <div class="preferences-list">
+              <!-- Show preferences for this activity -->
               <div 
                 *ngFor="let preference of getPreferencesForActivity(activity.activity_id)" 
                 class="preference-item">
                 <div class="preference-content">
-                  <p class="preference-description">{{ preference.text }}</p>
+                  <p class="preference-description">{{ preference.text || 'Missing Text' }}</p>
                   <div class="preference-meta">
                     <span class="preference-id">ID: {{ preference.form_preferences_id }}</span>
                   </div>
@@ -85,6 +130,7 @@
                 </div>
               </div>
   
+              <!-- No preferences for this activity -->
               <div 
                 *ngIf="getPreferencesForActivity(activity.activity_id).length === 0" 
                 class="no-preferences">
@@ -92,17 +138,6 @@
               </div>
             </div>
           </div>
-        </div>
-  
-        <div class="empty-state" *ngIf="!loading && activities.length === 0">
-          <p>No activities available. Please create activities first before adding preferences.</p>
-          <button class="create-activity-btn" (click)="router.navigate(['/professor/create-activity'])">
-            Create Activities
-          </button>
-        </div>
-  
-        <div class="loading" *ngIf="loading">
-          <p>Loading activities and preferences...</p>
         </div>
       </div>
     </div>

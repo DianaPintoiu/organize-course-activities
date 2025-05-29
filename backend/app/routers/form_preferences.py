@@ -32,7 +32,7 @@ def update(pref_id: int, pref: schemas.FormPreferenceCreate, db: Session = Depen
 # delete form preference by id
 @router.delete("/{pref_id}", response_model=schemas.FormPreferenceOut)
 def delete(pref_id: int, db: Session = Depends(get_db)):
-    db_pref = crudfm.get_form_preference_by_id(db, pref_id)
+    db_pref = crudfm.delete_form_preference(db, pref_id)
     if not db_pref:
         return {"message": "Form preference not found"}
     return db_pref

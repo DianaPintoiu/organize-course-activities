@@ -138,7 +138,7 @@
                 <span><strong>Duration:</strong> {{ activity.duration }}min</span>
                 <span><strong>People:</strong> {{ activity.no_of_people_per_activity }}</span>
                 <span><strong>Score:</strong> {{ activity.activity_score }}</span>
-                <span><strong>Professor:</strong> {{ activity.teaching_assistant }}</span>
+                <span><strong>Teaching Assitant:</strong> {{ getTeachingAssistantName(activity.teaching_assistant) }}</span>
               </div>
             </div>
             <div class="activity-actions">
