@@ -95,16 +95,19 @@
             </div>
 
             <div class="form-group">
-              <label for="teaching_assistant"> Teaching Assistant Name </label>
-              <input 
-                type="text" 
+              <label for="teaching_assistant">Teaching Assistant</label>
+              <select 
                 id="teaching_assistant" 
-                formControlName="teaching_assistant"
-                placeholder="Enter teaching assistant name">
+                formControlName="teaching_assistant">
+                <option value="">No Teaching Assistant</option>
+                <option 
+                  *ngFor="let ta of teachingAssistants" 
+                  [value]="ta.user_id">
+                  {{ ta.firstname }} {{ ta.lastname }}
+                </option>
+              </select>
             </div>
           </div>
-  
-          
   
           <div class="form-actions">
             <button type="button" class="cancel-btn" (click)="resetForm()" *ngIf="editingActivity">
@@ -138,7 +141,7 @@
                 <span><strong>Duration:</strong> {{ activity.duration }}min</span>
                 <span><strong>People:</strong> {{ activity.no_of_people_per_activity }}</span>
                 <span><strong>Score:</strong> {{ activity.activity_score }}</span>
-                <span><strong>Teaching Assitant:</strong> {{ getTeachingAssistantName(activity.teaching_assistant) }}</span>
+                <span><strong>Teaching Assistant:</strong> {{ getTeachingAssistantName(activity.teaching_assistant) }}</span>
               </div>
             </div>
             <div class="activity-actions">
