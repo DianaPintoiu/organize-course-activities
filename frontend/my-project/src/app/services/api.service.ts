@@ -53,12 +53,14 @@ export class ApiService {
     return this.http.get<TeachingAssistant[]>(`${this.baseUrl}/users/teaching-assistants`);
   }
 
-  // TODO: Implement submitStudentPreferences with real API calls
   submitStudentPreferences(preferences: any, studentId: number): Observable<any> {
     console.log("Submitting preferences:", preferences)
-    // Mock success response
-    // return of({ success: true, message: "Preferences submitted successfully" })
     return this.http.post(`${this.baseUrl}/users/student/submit-preferences/${studentId}`, preferences);
+  }
+
+  getSubmittedPreferences(): Observable<Student[]> {
+    console.log("Fetching submitted preferences for all students:")  
+    return this.http.get<Student[]>(`${this.baseUrl}/users/student/submitted-preferences`);
   }
 
   getAssignedActivities(studentId: number): Observable<Activity[]> {

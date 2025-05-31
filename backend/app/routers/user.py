@@ -54,6 +54,10 @@ def post_student_preferences(
         return {"message": "User not found"}
     return {"message": "Preferences submitted successfully"}
 
+@router.get("/student/submitted-preferences", response_model=list[UserOut])
+def get_all_student_preferences(db: Session = Depends(get_db)):
+    return crud_user.get_all_student_preferences(db)
+
 @router.get("/{user_id}/preferences")
 def get_user_preferences(user_id: int, db: Session = Depends(get_db)):
     # Activity preferences

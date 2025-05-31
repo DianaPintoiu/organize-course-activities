@@ -2,6 +2,7 @@ import { Component, type OnInit } from "@angular/core"
 import { Router } from "@angular/router"
 import { CommonModule } from "@angular/common"
 import { ApiService } from "../../../services/api.service"
+import { Student } from "../../../models/interfaces"
 
 @Component({
   selector: "app-professor-dashboard",
@@ -39,7 +40,7 @@ export class ProfessorDashboardComponent implements OnInit {
         this.stats.totalActivities = activities?.length || 0
         this.stats.scheduledActivities = activities?.filter((a) => a.dates).length || 0
         this.stats.totalStudents = students?.length || 0
-        this.stats.submittedPreferences = Math.floor((students?.length || 0) * 0.7)
+        this.stats.submittedPreferences = this.loadSubmittedPreferences().length || 0
         this.loading = false
         console.log("Stats loaded:", this.stats)
       })
@@ -47,6 +48,20 @@ export class ProfessorDashboardComponent implements OnInit {
         console.error("Error loading dashboard stats:", error)
         this.loading = false
       })
+  }
+
+  loadSubmittedPreferences(): Student[] {
+    this.apiService.getSubmittedPreferences().subscribe({
+      next: (user_submitted_preferences) => {
+        localStorage.setItem("submittedPreferences", JSON.stringify(user_submitted_preferences))
+      },
+      error: (error) => {
+        console.error("Error loading submitted preferences:", error)
+        alert("Error loading submitted preferences. Please try again.")
+      },
+    })
+    const students_with_preferences = localStorage.getItem("submittedPreferences") ? JSON.parse(localStorage.getItem("submittedPreferences") || "[]") : []
+    return students_with_preferences
   }
 
   navigateToCreateActivity(): void {
