@@ -55,7 +55,8 @@ export class PersonPreferenceComponent implements OnInit {
       this.filteredStudents = this.students.filter(
         (student) =>
           student.email.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
-          student.name.toLowerCase().includes(this.searchTerm.toLowerCase()),
+          student.firstname.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+          student.lastname.toLowerCase().includes(this.searchTerm.toLowerCase()),
       )
     }
   }

@@ -37,6 +37,18 @@ def get_all_student_preferences(db: Session):
         .all()
     )
 
+def get_students_without_preferences(db: Session):
+    return (
+        db.query(User)
+        .filter(User.role == "student")
+        .filter(
+            ~db.query(UserActivityPreferences)
+            .filter(UserActivityPreferences.user_id == User.user_id)
+            .exists()
+        )
+        .all()
+    )
+
 def save_student_preferences(db: Session, user_id: int, payload):
     user = db.query(User).filter(User.user_id == user_id).first()
     if not user:

@@ -1,13 +1,16 @@
-from fastapi import APIRouter, Body, Depends
+from typing import List, Optional
+from fastapi import APIRouter, BackgroundTasks, Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.database import SessionLocal
-from app.schemas.user import UserCreate, UserOut
+from app.schemas.user import UserCreate, UserOut, EmailList
 from app.crud import user as crud_user
 from app.models.activity import Activities
 from app.models.user_activity_preferences import UserActivityPreferences
 from app.models.user_form_preferences import UserFormPreference
 from app.models.form_preferences import FormPreference
 from app.schemas.preferences import PreferenceSubmission
+from app.models.user import User
+from app.utils.email import send_custom_email
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -42,6 +45,16 @@ def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
         return {"message": "User not found"}
     return user
 
+# get prof/ta by id
+@router.get("/prof/{user_id}", response_model=UserOut)
+def get_ta_by_id(user_id: int, db: Session = Depends(get_db)):
+    user = crud_user.get_user_by_id(db, user_id)
+    if not user:
+        return {"message": "User not found"}
+    if user.role not in ["ta", "professor"]:
+        return {"message": "User is not a TA or Professor"}
+    return user
+
 # get all student preferences including activities, forms, person and ta from frontend
 @router.post("/student/submit-preferences/{user_id}")
 def post_student_preferences(
@@ -57,6 +70,35 @@ def post_student_preferences(
 @router.get("/student/submitted-preferences", response_model=list[UserOut])
 def get_all_student_preferences(db: Session = Depends(get_db)):
     return crud_user.get_all_student_preferences(db)
+
+# get users who didn't submit preferences
+@router.get("/student/no-submissions", response_model=list[UserOut])
+def get_students_without_preferences(db: Session = Depends(get_db)):
+    print("Fetching students without preferences")
+    return crud_user.get_students_without_preferences(db)
+
+# send email reminders
+@router.post("/send-reminder")
+def remind_students(
+    background_tasks: BackgroundTasks,
+    payload: EmailList,
+    db: Session = Depends(get_db)
+):
+    emails = payload.emails
+    
+    if not emails:
+        raise HTTPException(status_code=404, detail="No students to remind.")
+
+    for email in emails:
+        background_tasks.add_task(
+            send_custom_email,
+            to=email,
+            subject="Reminder to submit your preferences",
+            body="Remember to include your preferences. Visit: http://localhost:4200/login to submit your preferences."
+        )
+
+    return {"message": f"Reminder emails sent to {len(emails)} student(s)."}
+
 
 @router.get("/{user_id}/preferences")
 def get_user_preferences(user_id: int, db: Session = Depends(get_db)):

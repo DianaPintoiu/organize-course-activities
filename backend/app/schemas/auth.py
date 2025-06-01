@@ -5,6 +5,12 @@ class Token(BaseModel):
     token_type: str
     role: str
 
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: str
+    role: str
+    user_id: int
+
 class UserRegister(BaseModel):
     email: str
     password: str

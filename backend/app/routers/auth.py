@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from app.database import SessionLocal
 from app.models.user import User
-from app.schemas.auth import Token, UserRegister, LoginRequest, ResetPasswordRequest, ForgotPasswordRequest
+from app.schemas.auth import Token, UserRegister, LoginRequest, ResetPasswordRequest, ForgotPasswordRequest, LoginResponse
 from app.utils.auth_utils import authenticate_user, create_access_token, get_password_hash
 from app.utils.token import create_reset_token, verify_reset_token
 from app.utils.email import send_reset_email
@@ -18,7 +18,7 @@ def get_db():
     finally:
         db.close()
 
-@router.post("/login", response_model=Token)
+@router.post("/login", response_model=LoginResponse)
 def login(request: LoginRequest, db: Session = Depends(get_db)):
     user = authenticate_user(db, request.email, request.password)
     if not user:

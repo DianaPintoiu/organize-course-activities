@@ -53,6 +53,11 @@ export class ApiService {
     return this.http.get<TeachingAssistant[]>(`${this.baseUrl}/users/teaching-assistants`);
   }
 
+  getProfbyId(userId: number): Observable<TeachingAssistant> {
+    console.log("Fetching Teaching Assistant with ID:", userId)
+    return this.http.get<TeachingAssistant>(`${this.baseUrl}/users/prof/${userId}`);
+  }
+
   submitStudentPreferences(preferences: any, studentId: number): Observable<any> {
     console.log("Submitting preferences:", preferences)
     return this.http.post(`${this.baseUrl}/users/student/submit-preferences/${studentId}`, preferences);
@@ -63,6 +68,11 @@ export class ApiService {
     return this.http.get<Student[]>(`${this.baseUrl}/users/student/submitted-preferences`);
   }
 
+  getStudentsWithNoSubmissions(): Observable<Student[]> {
+    console.log("Fetching students with no submissions:")
+    return this.http.get<Student[]>(`${this.baseUrl}/users/student/no-submissions`);
+  }
+
   getAssignedActivities(studentId: number): Observable<Activity[]> {
     return this.http.get<Activity[]>(`${this.baseUrl}/user-activities/${studentId}`);
   }
@@ -70,14 +80,10 @@ export class ApiService {
   // Professor API calls
   createActivity(activity: Activity): Observable<Activity> {
     console.log("Creating activity:", activity)
-    // const newActivity = { ...activity, id: Date.now().toString() }
-    // return of(newActivity)
     return this.http.post<Activity>(`${this.baseUrl}/activities`, activity);
   }
 
   updateActivity(activity: Activity): Observable<Activity> {
-    // console.log("Updating activity:", activity)
-    // return of(activity)
     return this.http.put<Activity>(`${this.baseUrl}/activities/${activity.activity_id}`, activity);
   }
 
@@ -96,6 +102,11 @@ export class ApiService {
   deleteScheduledActivity(activityId: number, date: Date): Observable<any> {
     console.log("Deleting scheduled activity:", activityId, "for date:", date)
     return this.http.delete(`${this.baseUrl}/activities/${activityId}/schedule?date=${date.toISOString()}`);
+  }
+
+  sendEmailsToStudentsWithoutPreferences(emails: string[]): Observable<Student[]> {
+    console.log("Sending reminder emails to students without preferences")
+    return this.http.post<Student[]>(`${this.baseUrl}/users/send-reminder`, { emails });
   }
 
   runAlgorithm(): Observable<any> {

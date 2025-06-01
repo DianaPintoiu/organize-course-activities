@@ -1,17 +1,24 @@
 <div class="app-container">
   <nav class="main-nav">
+    <button *ngIf="canShowSidebar" (click)="toggleSidebar()" class="sidebar-toggle">
+      {{ showSidebar ? 'Close' : 'Quick Actions' }}
+    </button>
     <div class="nav-brand">
       <h1>Activity Reservation Platform</h1>
     </div>
     <div class="nav-links">
-      <!-- <a routerLink="/student" routerLinkActive="active">Student Portal</a>
-      <a routerLink="/professor" routerLinkActive="active">Professor Portal</a> -->
       <a *ngIf="showLogout" routerLink="/logout" routerLinkActive="active">Logout</a>
     </div>
   </nav>
 
+  <div *ngIf="showSidebar && canShowSidebar" class="sidebar">
+    <a routerLink="/professor/create-activity">Create Activity</a>
+    <a routerLink="/professor/create-preferences">Create Preferences</a>
+    <a routerLink="/professor/calendar">Calendar</a>
+    <a routerLink="/professor/students-with-no-preferences">Students with No Preferences</a>
+  </div>
+
   <main class="main-content">
     <router-outlet></router-outlet>
   </main>
-
 </div>

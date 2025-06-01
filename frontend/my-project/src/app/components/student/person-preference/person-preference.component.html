@@ -26,7 +26,7 @@
             [class.disabled]="!isPersonSelected(student) && selectedPersons.length >= maxPersons"
             (click)="selectPerson(student)">
             <div class="student-info">
-              <h3>{{ student.name }}</h3>
+              <h3>{{ student.firstname + " " + student.lastname }}</h3>
               <p>{{ student.email }}</p>
             </div>
             <div class="selection-indicator" *ngIf="isPersonSelected(student)">✓</div>
@@ -37,7 +37,7 @@
           <h3>Selected People:</h3>
           <div class="selected-list">
             <div *ngFor="let person of selectedPersons" class="selected-person">
-              <span>{{ person.name }} ({{ person.email }})</span>
+              <span>{{ person.firstname + person.lastname }} ({{ person.email }})</span>
               <button class="remove-btn" (click)="removePerson(person)">×</button>
             </div>
           </div>

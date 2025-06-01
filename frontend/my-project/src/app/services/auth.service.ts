@@ -2,12 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
-
-export interface LoginResponse {
-  access_token: string;
-  token_type: string;
-  role: string;
-}
+import { LoginResponse } from '../models/interfaces';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -15,6 +10,7 @@ export class AuthService {
   private router = inject(Router);
   private tokenKey = 'accessToken';
   private roleKey = 'userRole';
+  private userIdKey = 'userId';
   private currentUserSubject = new BehaviorSubject<string | null>(null);
 
   constructor() {
@@ -28,6 +24,7 @@ export class AuthService {
     }).pipe(tap(res => {
       localStorage.setItem(this.tokenKey, res.access_token);
       localStorage.setItem(this.roleKey, res.role);
+      localStorage.setItem(this.userIdKey, res.user_id);
       this.currentUserSubject.next(res.access_token);
     }));
   }

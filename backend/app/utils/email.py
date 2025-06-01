@@ -29,3 +29,16 @@ def send_reset_email(to_email: str, token: str):
         server.login(sender_email, sender_password)
         server.send_message(msg)
         print(f"Password reset email sent to {to_email}")
+
+def send_custom_email(to: str, subject: str, body: str):
+    sender_email = os.getenv("SENDER_EMAIL")
+    sender_password = os.getenv("SENDER_EMAIL_PASSWORD")
+
+    msg = MIMEText(body)
+    msg["Subject"] = subject
+    msg["From"] = sender_email
+    msg["To"] = to
+
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
+        server.login(sender_email, sender_password)
+        server.sendmail(sender_email, [to], msg.as_string())

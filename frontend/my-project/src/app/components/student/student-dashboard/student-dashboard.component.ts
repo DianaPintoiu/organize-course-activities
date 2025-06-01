@@ -16,8 +16,8 @@ export class StudentDashboardComponent implements OnInit {
   completedSteps: boolean[] = [false, false, false, false]
   // Mock student id
   // TODO: Replace with actual student id from authentication service or route params
-  student_id = 49
-  student: {} = {}
+  student_id = parseInt(localStorage.getItem("userId") || "0", 10) || 0
+  student: Student | null = null
 
   constructor(
     private apiService: ApiService,
@@ -34,6 +34,7 @@ export class StudentDashboardComponent implements OnInit {
     this.apiService.getStudentById(this.student_id).subscribe({
       next: (student) => {
         this.student = student
+        this.studentName = `${student.firstname} ${student.lastname}`
         localStorage.setItem("student", JSON.stringify(this.student))
         console.log("Student data saved to localStorage:", localStorage)
         console.log("Student data loaded:", this.student)

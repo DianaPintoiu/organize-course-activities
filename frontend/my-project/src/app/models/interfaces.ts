@@ -20,7 +20,8 @@ export interface Preference {
   export interface Student {
     user_id: number;
     email: string;
-    name: string;
+    firstname: string;
+    lastname: string;
   }
   
   export interface TeachingAssistant {
@@ -43,4 +44,11 @@ export interface Preference {
     title: string;
     date: Date;
     duration: number;
+  }
+
+  export interface LoginResponse {
+    access_token: string;
+    token_type: string;
+    role: string;
+    user_id: string;
   }

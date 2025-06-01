@@ -19,3 +19,6 @@ class UserOut(UserBase):
     model_config = {
     "from_attributes": True
     }
+
+class EmailList(BaseModel):
+    emails: List[str]

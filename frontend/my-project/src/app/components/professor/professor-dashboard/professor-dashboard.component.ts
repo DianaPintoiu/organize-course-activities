@@ -3,6 +3,7 @@ import { Router } from "@angular/router"
 import { CommonModule } from "@angular/common"
 import { ApiService } from "../../../services/api.service"
 import { Student } from "../../../models/interfaces"
+import { TeachingAssistant } from "../../../models/interfaces"
 
 @Component({
   selector: "app-professor-dashboard",
@@ -19,6 +20,7 @@ export class ProfessorDashboardComponent implements OnInit {
     totalStudents: 0,
     submittedPreferences: 0,
   }
+  ta : TeachingAssistant | null = null
   loading = false
 
   constructor(
@@ -26,11 +28,27 @@ export class ProfessorDashboardComponent implements OnInit {
     private apiService: ApiService,
   ) {
     console.log("ProfessorDashboardComponent constructor called")
+    this.getProfbyId()
   }
 
   ngOnInit(): void {
     console.log("ProfessorDashboardComponent ngOnInit called")
     this.loadDashboardStats()
+  }
+
+  getProfbyId(): void {
+    const userId = parseInt(localStorage.getItem("userId") || "0", 10) || 0
+    this.apiService.getProfbyId(userId).subscribe({
+      next: (ta) => {
+        this.ta = ta
+        this.teaching_assistant = `${ta.firstname} ${ta.lastname}`
+        localStorage.setItem("teachingAssistant", JSON.stringify(this.ta))
+        console.log("Teaching Assistant data loaded:", this.ta)
+      },
+      error: (error) => {
+        console.error("Error loading Teaching Assistant data:", error)
+      },
+    })
   }
 
   loadDashboardStats(): void {
@@ -77,6 +95,10 @@ export class ProfessorDashboardComponent implements OnInit {
   navigateToCalendar(): void {
     console.log("Navigating to calendar")
     this.router.navigate(["/professor/calendar"])
+  }
+  navigateToStudentsWithNoPreferences(): void {
+    console.log("Navigating to students with no preferences")
+    this.router.navigate(["/professor/students-with-no-preferences"])
   }
 
   runAlgorithm(): void {
