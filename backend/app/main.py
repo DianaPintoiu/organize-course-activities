@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine
-from app.routers import user, activity, user_activities, user_activities_preferences, form_preferences, user_form_preferences, assignments
+from app.routers import user, activity, user_activities, user_activities_preferences, form_preferences, user_form_preferences, assignments, auth
 
 # Initialize app
 app = FastAPI()
@@ -22,6 +22,7 @@ app.include_router(user_activities.router)
 app.include_router(user_activities_preferences.router)
 app.include_router(form_preferences.router)
 app.include_router(user_form_preferences.router)
+app.include_router(auth.router)
 
 # Create tables (runs once at startup)
 Base.metadata.create_all(bind=engine)

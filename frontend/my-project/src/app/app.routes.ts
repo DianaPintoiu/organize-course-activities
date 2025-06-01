@@ -1,4 +1,6 @@
 import { Routes } from "@angular/router"
+import { AuthGuard } from "./guards/auth.guard"
+import { RoleGuard } from "./guards/role.guard"
 
 // Student Components
 import { StudentDashboardComponent } from "./components/student/student-dashboard/student-dashboard.component"
@@ -13,23 +15,38 @@ import { CreateActivityComponent } from "./components/professor/create-activity/
 import { ActivityCalendarComponent } from "./components/professor/activity-calendar/activity-calendar.component"
 import { CreatePreferencesComponent } from "./components/professor/create-preferences/create-preferences.component"
 
+// Authentication Components
+import { LoginComponent } from "./components/auth/login/login.component"
+import { RegisterComponent } from "./components/auth/register/register.component"
+import { ForgotPasswordComponent } from './components/auth/forgot-password/forgot-password.component';
+import { LogoutComponent } from "./components/auth/logout/logout.component"
+
+
 export const routes: Routes = [
   // Default redirect to student dashboard
-  { path: "", redirectTo: "/student", pathMatch: "full" },
+  { path: "", redirectTo: "/login", pathMatch: "full" },
 
+  // Authentication Routes
+  { path: 'forgot-password', component: ForgotPasswordComponent },
+  { path: 'reset-password', loadComponent: () => import('./components/auth/reset-password/reset-password.component').then(m => m.ResetPasswordComponent) },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'logout', component: LogoutComponent },
   // Student Routes
-  { path: "student", component: StudentDashboardComponent },
+  { path: "student", component: StudentDashboardComponent, canActivate: [AuthGuard, RoleGuard], data: { roles: ['student'] } },
   { path: "student/preferences", component: FormPreferenceComponent },
   { path: "student/activities", component: ActivityPreferenceComponent },
   { path: "student/person-preference", component: PersonPreferenceComponent },
   { path: "student/assigned-activities", component: AssignedActivitiesComponent },
 
   // Professor Routes
-  { path: "professor", component: ProfessorDashboardComponent },
+  { path: "professor", component: ProfessorDashboardComponent, canActivate: [AuthGuard, RoleGuard], data: { roles: ['ta', 'professor'] } },
   { path: "professor/create-activity", component: CreateActivityComponent },
   { path: "professor/create-preferences", component: CreatePreferencesComponent },
   { path: "professor/calendar", component: ActivityCalendarComponent },
 
   // Wildcard route - must be last
-  { path: "**", redirectTo: "/student" },
+  { path: '**', redirectTo: 'login' },
+
+
 ]

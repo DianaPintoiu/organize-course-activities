@@ -4,8 +4,9 @@
       <h1>Activity Reservation Platform</h1>
     </div>
     <div class="nav-links">
-      <a routerLink="/student" routerLinkActive="active">Student Portal</a>
-      <a routerLink="/professor" routerLinkActive="active">Professor Portal</a>
+      <!-- <a routerLink="/student" routerLinkActive="active">Student Portal</a>
+      <a routerLink="/professor" routerLinkActive="active">Professor Portal</a> -->
+      <a *ngIf="showLogout" routerLink="/logout" routerLinkActive="active">Logout</a>
     </div>
   </nav>
 

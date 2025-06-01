@@ -104,8 +104,8 @@
     flex: 1;
   }
   
-  .student-card h3,
-  .ta-card h3 {
+  .student-card h4,
+  .ta-card h4 {
     margin: 0 0 8px 0;
     color: #2c5aa0;
     font-size: 1.2rem;
@@ -116,6 +116,8 @@
     margin: 0;
     color: #666;
     font-size: 0.9rem;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
   
   .selection-indicator {

@@ -9,7 +9,7 @@ class User(Base):
     firstname = Column(String(50), nullable=False)
     lastname = Column(String(50), nullable=False)
     role = Column(String(50), nullable=False)
-    password_hash = Column(String(50), nullable=False)
+    password_hash = Column(String(200), nullable=False)
     preference_person = Column(ARRAY(String))
     teaching_assistant = Column(Integer, nullable=True)
 
