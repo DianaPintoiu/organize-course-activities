@@ -59,6 +59,10 @@
     outline: none;
     border-color: #2c5aa0;
   }
+  .students-grid{
+    max-height: 210px; /* Approx. 3 rows of 60–70px height each */
+    overflow-y: auto;
+  }
   
   .students-grid,
   .ta-grid {
@@ -151,6 +155,16 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    max-height: 210px; /* Approx. 3 rows of 60–70px height each */
+    overflow-y: auto;
+  }
+  .students-grid::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .students-grid::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 3px;
   }
   
   .selected-person {

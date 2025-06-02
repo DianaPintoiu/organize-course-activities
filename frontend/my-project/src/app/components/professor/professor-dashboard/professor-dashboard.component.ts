@@ -43,7 +43,6 @@ export class ProfessorDashboardComponent implements OnInit {
         this.ta = ta
         this.teaching_assistant = `${ta.firstname} ${ta.lastname}`
         localStorage.setItem("teachingAssistant", JSON.stringify(this.ta))
-        console.log("Teaching Assistant data loaded:", this.ta)
       },
       error: (error) => {
         console.error("Error loading Teaching Assistant data:", error)

@@ -1,3 +1,14 @@
+function syncLocalStorageWithCookies(): void {
+  const cookieMarker = 'cookie_marker';
+  const cookieExists = document.cookie.split('; ').some(c => c.startsWith(`${cookieMarker}=`));
+
+  if (!cookieExists) {
+    localStorage.clear();
+    document.cookie = `${cookieMarker}=1; path=/; max-age=31536000`; // valid for 1 year
+  }
+}
+
+syncLocalStorageWithCookies();
 import './app/services/auth.service';
 import { bootstrapApplication } from "@angular/platform-browser"
 import { provideRouter } from "@angular/router"

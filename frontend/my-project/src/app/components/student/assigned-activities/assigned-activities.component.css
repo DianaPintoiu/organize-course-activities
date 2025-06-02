@@ -105,6 +105,18 @@
   .detail-value {
     color: #666;
   }
+  .group-members-list {
+    margin-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .group-member {
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+  }
   
   .activity-schedule {
     display: flex;

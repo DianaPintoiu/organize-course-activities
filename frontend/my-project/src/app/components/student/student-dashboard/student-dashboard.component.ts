@@ -14,8 +14,6 @@ import { ApiService } from "../../../services/api.service"
 export class StudentDashboardComponent implements OnInit {
   studentName = "Student"
   completedSteps: boolean[] = [false, false, false, false]
-  // Mock student id
-  // TODO: Replace with actual student id from authentication service or route params
   student_id = parseInt(localStorage.getItem("userId") || "0", 10) || 0
   student: Student | null = null
 
@@ -26,6 +24,7 @@ export class StudentDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     console.log("StudentDashboardComponent ngOnInit called")
+    console.log("Local Storage", localStorage)
     this.checkCompletedSteps()
     this.getStudentbyId()
   }
@@ -50,15 +49,62 @@ export class StudentDashboardComponent implements OnInit {
   }
 
   checkCompletedSteps(): void {
-    this.completedSteps[0] = !!localStorage.getItem("selectedPreferences")
-    this.completedSteps[1] = !!localStorage.getItem("personPreferences")
-    this.completedSteps[2] = !!localStorage.getItem("selectedActivities")
+    
+    // Fetch person preferences
+    this.apiService.getPersonPreferences(this.student_id).subscribe({
+      next: (personPreferences) => {
+        if (personPreferences) {
+          this.completedSteps[1] = true
+          console.log("Person Preferences:", personPreferences)
+        } else {
+          this.completedSteps[0] = false
+        }
+      },
+      error: (error) => {
+        console.error("Error fetching person preferences:", error)
+        this.completedSteps[0] = false
+      }
+    })
+    // Fetch student preferences
+    this.apiService.getStudentPreferences(this.student_id).subscribe({
+      next: (preferences) => {
+        if (preferences) {
+          this.completedSteps[1] = true
+          console.log("Student Preferences:", preferences)
+        } else {
+          this.completedSteps[1] = false
+        }
+      }
+      , error: (error) => {
+        console.error("Error fetching student preferences:", error)
+        this.completedSteps[0] = false
+      }
+    })
+    // Fetch selected activities
+    this.apiService.getSelectedActivities(this.student_id).subscribe({
+      next: (activities) => {
+        if (activities && activities.length > 0) {
+          this.completedSteps[2] = true
+          console.log("Activities loaded:", activities)
+        } else {
+          this.completedSteps[2] = false
+        }
+      },
+      error: (error) => {
+        console.error("Error fetching activities:", error)
+        this.completedSteps[2] = false
+      }
+    })
   }
 
   navigateToStep(step: number): void {
+    // TODO: UNCOMMENT THIS CODE TO PREVENT NAVIGATION IF STEP IS COMPLETED
+    // if (step !== 3 && this.completedSteps[step]) {
+    //   return; // prevent navigation if step is completed
+    // }
     const routes = [
-      "/student/preferences",
       "/student/person-preference",
+      "/student/preferences",
       "/student/activities",
       "/student/assigned-activities",
     ]

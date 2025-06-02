@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
 import { HttpClient } from "@angular/common/http"
 import { type Observable, of } from "rxjs"
-import type { Preference, Activity, Student, TeachingAssistant } from "../models/interfaces"
+import type { Preference, Activity, Student, TeachingAssistant, UserActivity } from "../models/interfaces"
 
 @Injectable({
   providedIn: "root",
@@ -58,6 +58,26 @@ export class ApiService {
     return this.http.get<TeachingAssistant>(`${this.baseUrl}/users/prof/${userId}`);
   }
 
+  getStudentPreferences(studentId: number): Observable<any> {
+    console.log("Fetching preferences for student ID:", studentId)
+    return this.http.get<any>(`${this.baseUrl}/users/student/preferences/${studentId}`);
+  }
+
+  getPersonPreferences(studentId: number): Observable<any> {
+    console.log("Fetching person preferences for student ID:", studentId)
+    return this.http.get<any>(`${this.baseUrl}/users/student/person-preferences/${studentId}`);
+  }
+
+  getSelectedActivities(studentId: number): Observable<any> {
+    console.log("Fetching selected activities for student ID:", studentId)
+    return this.http.get<any>(`${this.baseUrl}/users/student/selected-activities/${studentId}`);
+  }
+
+  getTabyId(taId: number): Observable<TeachingAssistant> {
+    console.log("Fetching Teaching Assistant with ID:", taId)
+    return this.http.get<TeachingAssistant>(`${this.baseUrl}/users/teaching-assistants/${taId}`);
+  }
+
   submitStudentPreferences(preferences: any, studentId: number): Observable<any> {
     console.log("Submitting preferences:", preferences)
     return this.http.post(`${this.baseUrl}/users/student/submit-preferences/${studentId}`, preferences);
@@ -73,8 +93,12 @@ export class ApiService {
     return this.http.get<Student[]>(`${this.baseUrl}/users/student/no-submissions`);
   }
 
-  getAssignedActivities(studentId: number): Observable<Activity[]> {
-    return this.http.get<Activity[]>(`${this.baseUrl}/user-activities/${studentId}`);
+  getAssignedActivities(studentId: number): Observable<UserActivity[]> {
+    return this.http.get<UserActivity[]>(`${this.baseUrl}/user-activities/${studentId}`);
+  }
+  getActivityById(activityId: number): Observable<Activity> {
+    console.log("Fetching activity with ID:", activityId)
+    return this.http.get<Activity>(`${this.baseUrl}/activities/${activityId}`);
   }
 
   // Professor API calls
@@ -111,7 +135,7 @@ export class ApiService {
 
   runAlgorithm(): Observable<any> {
     console.log("Running assignment algorithm")
-    return of({ success: true, message: "Algorithm executed successfully" })
-    // return this.http.post(`${this.baseUrl}/algorithm/run`, {});
+    // return of({ success: true, message: "Algorithm executed successfully" })
+    return this.http.post(`${this.baseUrl}/algorithm/run`, {});
   }
 }

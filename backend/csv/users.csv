@@ -1,0 +1,163 @@
+user_id,email,firstname,lastname,role,password_hash,teaching_assistant,preference_person
+1,ta0@example.com,Tammy,Bennett,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+2,ta1@example.com,Patricia,Wells,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+3,ta2@example.com,Sandra,Nelson,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+4,ta3@example.com,Lori,Meyer,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+5,ta4@example.com,Nicholas,Henry,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+6,ta5@example.com,Roger,Gutierrez,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+7,ta6@example.com,Ronald,Smith,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+8,ta7@example.com,Joseph,Jennings,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+9,ta8@example.com,Anthony,Freeman,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+10,ta9@example.com,Jason,Blackburn,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+11,ta10@example.com,Brenda,Stewart,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+12,ta11@example.com,Cindy,Schmidt,ta,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,,
+13,student13@example.com,Thomas,Mills,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,[]
+14,student14@example.com,Sheila,Smith,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,[13]
+15,student15@example.com,Cheryl,Phelps,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,[14]
+16,student16@example.com,Christopher,Thompson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,[15]
+17,student17@example.com,Charles,Patterson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,[15]
+18,student18@example.com,Colin,White,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[16, 14]"
+19,student19@example.com,Victor,Wheeler,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[16, 15]"
+20,student20@example.com,Carla,Ochoa,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[19, 18, 17]"
+21,student21@example.com,Brooke,Daniel,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,[20]
+22,student22@example.com,Beth,Fields,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,"[19, 21, 20]"
+23,student23@example.com,Lori,Christensen,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[20]
+24,student24@example.com,David,Pitts,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,[21]
+25,student25@example.com,Timothy,Wright,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,"[16, 23, 14]"
+26,student26@example.com,Diana,Sanchez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,"[24, 13]"
+27,student27@example.com,Kevin,King,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[14, 23]"
+28,student28@example.com,Sierra,Gray,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[27, 14]"
+29,student29@example.com,Misty,Ramos,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,[16]
+30,student30@example.com,Corey,Chambers,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[25, 17]"
+31,student31@example.com,Matthew,Jones,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,[28]
+32,student32@example.com,Vanessa,Day,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,[16]
+33,student33@example.com,Luis,Burke,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[22, 26, 28]"
+34,student34@example.com,Edward,Atkins,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[30, 14]"
+35,student35@example.com,Teresa,Madden,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[27, 33, 25]"
+36,student36@example.com,Kelly,Bradley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,[26]
+37,student37@example.com,Angela,Farrell,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[30, 17, 34]"
+38,student38@example.com,Yesenia,Dixon,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,[33]
+39,student39@example.com,Rebecca,Torres,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[26, 36, 21]"
+40,student40@example.com,Gregory,Contreras,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,[20]
+41,student41@example.com,Russell,Green,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,[16]
+42,student42@example.com,Eric,Green,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,"[13, 30]"
+43,student43@example.com,Tara,Mosley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,[33]
+44,student44@example.com,Katherine,Greer,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[28, 36]"
+45,student45@example.com,Pamela,Hernandez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[15]
+46,student46@example.com,Jane,Vaughn,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[43, 13, 14]"
+47,student47@example.com,Jennifer,Ward,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[24, 34]"
+48,student48@example.com,David,White,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[37, 15, 41]"
+49,student49@example.com,Danielle,Gonzalez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[42, 35, 29]"
+50,student50@example.com,Donald,Oneill,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,[44]
+51,student51@example.com,Mark,Edwards,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[47, 28, 29]"
+52,student52@example.com,Susan,Wilkinson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[39, 29, 21]"
+53,student53@example.com,Joshua,Strong,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,[27]
+54,student54@example.com,Joseph,Kelley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,[37]
+55,student55@example.com,Trevor,Rivera,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,"[24, 30, 46]"
+56,student56@example.com,Jake,Riddle,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,"[46, 36]"
+57,student57@example.com,Andrea,Martin,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[33, 14]"
+58,student58@example.com,Austin,Gray,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,"[44, 53, 43]"
+59,student59@example.com,Marissa,Jones,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[54, 55]"
+60,student60@example.com,Jasmine,Solis,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[16]
+61,student61@example.com,Derek,Ryan,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[58, 22, 26]"
+62,student62@example.com,Michelle,Randall,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[42, 27]"
+63,student63@example.com,Jennifer,Reed,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,[13]
+64,student64@example.com,Chelsea,Spencer,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[59, 17, 51]"
+65,student65@example.com,Erica,Jones,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[30, 31, 26]"
+66,student66@example.com,John,Owens,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,[45]
+67,student67@example.com,Amanda,Yu,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[15, 56]"
+68,student68@example.com,Kathleen,Martin,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[63, 47, 30]"
+69,student69@example.com,Kevin,Peterson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,[36]
+70,student70@example.com,Shannon,Hernandez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,[27]
+71,student71@example.com,Kendra,Simon,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,[37]
+72,student72@example.com,Chris,Marquez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[67, 56, 54]"
+73,student73@example.com,Jeffrey,Rodriguez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[48, 31]"
+74,student74@example.com,Tonya,Williams,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,[69]
+75,student75@example.com,Madison,Green,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,[54]
+76,student76@example.com,Curtis,Ashley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[56, 26, 27]"
+77,student77@example.com,Louis,Williams,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,[44]
+78,student78@example.com,Omar,Fry,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[27, 74, 66]"
+79,student79@example.com,Samantha,Marshall,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,"[44, 74]"
+80,student80@example.com,Catherine,Buck,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,[46]
+81,student81@example.com,Catherine,Holt,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,"[13, 59, 62]"
+82,student82@example.com,Austin,Greer,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,"[68, 37, 21]"
+83,student83@example.com,Colleen,Washington,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[26, 55]"
+84,student84@example.com,Thomas,Thomas,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[27, 78]"
+85,student85@example.com,Christopher,Caldwell,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[40, 52, 64]"
+86,student86@example.com,Jennifer,Black,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[67, 77]"
+87,student87@example.com,Angela,Harper,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[23, 49, 41]"
+88,student88@example.com,Ryan,Smith,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[51, 34]"
+89,student89@example.com,Deborah,Salas,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[43, 44]"
+90,student90@example.com,Michele,Lane,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[76, 41, 28]"
+91,student91@example.com,Heather,Ashley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,[36]
+92,student92@example.com,Andrea,Larson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,[84]
+93,student93@example.com,Robert,Thompson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[54, 42]"
+94,student94@example.com,Alyssa,Jones,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[51, 55, 84]"
+95,student95@example.com,Christina,Wolf,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,[89]
+96,student96@example.com,Ricardo,Allen,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[67]
+97,student97@example.com,Natalie,Riley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[13, 69, 45]"
+98,student98@example.com,Nina,Oconnell,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[31, 90]"
+99,student99@example.com,Jeffery,Moreno,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,[73]
+100,student100@example.com,Ronald,Doyle,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,"[69, 19, 78]"
+101,student101@example.com,Misty,Lane,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[58, 93]"
+102,student102@example.com,Emily,Ramsey,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[21, 19]"
+103,student103@example.com,Yolanda,Boyd,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[88]
+104,student104@example.com,Peter,Cruz,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,"[67, 79]"
+105,student105@example.com,Richard,Lopez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[102, 78]"
+106,student106@example.com,Jason,Larson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,[34]
+107,student107@example.com,Andrew,Gomez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,[69]
+108,student108@example.com,Karen,Matthews,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[36, 21]"
+109,student109@example.com,Debra,Rowland,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,[95]
+110,student110@example.com,Michael,Reyes,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[80]
+111,student111@example.com,Ariel,Sharp,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[21, 40, 33]"
+112,student112@example.com,Sabrina,Singleton,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[107, 29]"
+113,student113@example.com,Taylor,Ortega,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[73, 72]"
+114,student114@example.com,Seth,Wilson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[105, 90]"
+115,student115@example.com,Samantha,Greene,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,[86]
+116,student116@example.com,Samantha,Le,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[101, 76]"
+117,student117@example.com,Lori,Medina,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[67, 71]"
+118,student118@example.com,Brandon,Steele,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[35, 37]"
+119,student119@example.com,Samantha,Young,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,[65]
+120,student120@example.com,Stephanie,Sweeney,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[18, 107]"
+121,student121@example.com,Michael,Alvarado,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,"[96, 33, 13]"
+122,student122@example.com,Anthony,Randolph,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,"[81, 66, 38]"
+123,student123@example.com,Michael,Lee,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,"[96, 109]"
+124,student124@example.com,Ryan,Martinez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,[69]
+125,student125@example.com,Joel,Hill,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,[59]
+126,student126@example.com,Jermaine,Stafford,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[87, 124, 66]"
+127,student127@example.com,Cynthia,Kramer,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[125, 22]"
+128,student128@example.com,Michael,Daugherty,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[79, 106]"
+129,student129@example.com,Danny,Payne,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[20, 42]"
+130,student130@example.com,Kristen,Hamilton,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[40, 105]"
+131,student131@example.com,William,Graham,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[57, 41]"
+132,student132@example.com,Anthony,Shannon,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[112, 57, 126]"
+133,student133@example.com,Mario,Goodwin,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,11,"[59, 20]"
+134,student134@example.com,Mark,Boyd,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,"[60, 22, 95]"
+135,student135@example.com,Dawn,Macias,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,"[116, 113, 121]"
+136,student136@example.com,Reginald,Barrett,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[31, 39, 38]"
+137,student137@example.com,Francisco,Austin,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[38]
+138,student138@example.com,Greg,Burns,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,"[40, 44, 118]"
+139,student139@example.com,Jackie,Nixon,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[48, 86, 25]"
+140,student140@example.com,Shawn,Martinez,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[58, 85]"
+141,student141@example.com,Brian,Moore,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[106, 68, 77]"
+142,student142@example.com,Peter,Stone,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,"[100, 68, 118]"
+143,student143@example.com,Sandra,Thomas,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[35]
+144,student144@example.com,Brittany,Crawford,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,7,"[49, 100, 96]"
+145,student145@example.com,Lisa,Fisher,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[76, 74]"
+146,student146@example.com,Michelle,Russell,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[58, 119, 134]"
+147,student147@example.com,Kristin,Olson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[136, 110, 21]"
+148,student148@example.com,Melissa,Mclaughlin,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,[21]
+149,student149@example.com,Justin,Hawkins,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,10,"[132, 49, 90]"
+150,student150@example.com,Wendy,Adkins,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[27, 101, 78]"
+151,student151@example.com,James,Williams,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,3,"[48, 108]"
+152,student152@example.com,Leslie,Clarke,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,[142]
+153,student153@example.com,Ann,Hall,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[138, 71]"
+154,student154@example.com,Bruce,Lee,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,2,[42]
+155,student155@example.com,Angela,Trevino,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,8,"[28, 99, 145]"
+156,student156@example.com,Jose,Nicholson,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[144, 42]"
+157,student157@example.com,Bruce,Hall,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,9,"[81, 74]"
+158,student158@example.com,Tina,Riley,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,6,[75]
+159,student159@example.com,Joshua,Page,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,5,"[89, 65]"
+160,student160@example.com,Nancy,Mathews,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,12,"[72, 86, 141]"
+161,student161@example.com,Olivia,Williams,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,1,"[143, 130]"
+162,student162@example.com,Janet,Moreno,student,13d249f2cb4127b40cfa757866850278793f814ded3c587fe5889e889a7a9f6c,4,"[104, 61]"

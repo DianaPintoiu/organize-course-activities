@@ -22,6 +22,14 @@ def create(activity: ActivityCreate, db: Session = Depends(get_db)):
 def read_all(db: Session = Depends(get_db)):
     return crud_activity.get_activities(db)
 
+# get activity by id
+@router.get("/{activity_id}", response_model=ActivityOut)
+def read_by_id(activity_id: int, db: Session = Depends(get_db)):
+    activity = crud_activity.get_activity_by_id(db, activity_id)
+    if not activity:
+        return {"message": "Activity not found"}
+    return activity
+
 # update activity by id
 @router.put("/{activity_id}", response_model=ActivityOut)
 def update(activity_id: int, activity: ActivityCreate, db: Session = Depends(get_db)):

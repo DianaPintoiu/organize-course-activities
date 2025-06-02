@@ -16,6 +16,7 @@ export class RegisterComponent {
   registerForm: FormGroup;
   errorMessage: string = '';
   showPassword = false;
+  loading = false;
 
   constructor(
     private fb: FormBuilder,
@@ -34,10 +35,17 @@ export class RegisterComponent {
   onSubmit(): void {
     if (this.registerForm.invalid) return;
 
+    this.loading = true;
     const { firstname, lastname, email, password, role } = this.registerForm.value;
     this.authService.register(firstname, lastname, email, password, role).subscribe({
-      next: () => this.router.navigate(['/login']),
-      error: (err) => this.errorMessage = err.error.detail || 'Registration failed'
+      next: () => {
+        this.router.navigate(['/login'])
+        this.loading = false;
+      },
+      error: (err) => {
+        this.errorMessage = err.error.detail || 'Registration failed'
+        this.loading = false;
+      }
     });
   }
 }

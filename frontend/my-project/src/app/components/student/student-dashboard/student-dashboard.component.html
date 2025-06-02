@@ -5,13 +5,11 @@
   </div>
 
   <div class="steps-container">
-    <div class="step-card" 
-         [class]="getStepStatus(0)"
-         (click)="navigateToStep(0)">
+    <div class="step-card" [class]="getStepStatus(0)" (click)="navigateToStep(0)">
       <div class="step-number">1</div>
       <div class="step-content">
-        <h3>Select Preferences</h3>
-        <p>Choose and order your general preferences</p>
+        <h3>Person & TA Preferences</h3>
+        <p>Choose people to work with and select a TA</p>
         <div class="step-status">
           <span *ngIf="completedSteps[0]" class="status-completed">✓ Completed</span>
           <span *ngIf="!completedSteps[0]" class="status-pending">Pending</span>
@@ -19,14 +17,11 @@
       </div>
     </div>
 
-
-    <div class="step-card" 
-         [class]="getStepStatus(1)"
-         (click)="navigateToStep(1)">
+    <div class="step-card" [class]="getStepStatus(1)" (click)="navigateToStep(1)">
       <div class="step-number">2</div>
       <div class="step-content">
-        <h3>Person & TA Preferences</h3>
-        <p>Choose people to work with and select a TA</p>
+        <h3>Select Preferences</h3>
+        <p>Choose and order your general preferences</p>
         <div class="step-status">
           <span *ngIf="completedSteps[1]" class="status-completed">✓ Completed</span>
           <span *ngIf="!completedSteps[1]" class="status-pending">Pending</span>
@@ -34,9 +29,7 @@
       </div>
     </div>
 
-    <div class="step-card" 
-         [class]="getStepStatus(2)"
-         (click)="navigateToStep(2)">
+    <div class="step-card" [class]="getStepStatus(2)" (click)="navigateToStep(2)">
       <div class="step-number">3</div>
       <div class="step-content">
         <h3>Activity Preferences</h3>
@@ -48,9 +41,7 @@
       </div>
     </div>
 
-    <div class="step-card" 
-         [class]="getStepStatus(3)"
-         (click)="navigateToStep(3)">
+    <div class="step-card" [class]="getStepStatus(3)" (click)="navigateToStep(3)">
       <div class="step-number">4</div>
       <div class="step-content">
         <h3>Assigned Activities</h3>

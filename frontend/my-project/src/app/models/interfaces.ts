@@ -16,6 +16,21 @@ export interface Preference {
     teaching_assistant?: number;
     dates?: Date;
   }
+
+  export interface AssignedUser {
+    user_id: number
+    firstname: string
+    lastname: string
+  }
+
+  export interface UserActivity {
+    user_activities_id: number;
+    activity_id: number;
+    user_id: number;
+    assigned_date: Date;
+    activity: Activity;
+    group_members: AssignedUser[]
+  }
   
   export interface Student {
     user_id: number;

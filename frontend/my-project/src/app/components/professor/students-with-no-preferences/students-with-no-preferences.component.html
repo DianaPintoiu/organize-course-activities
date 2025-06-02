@@ -5,11 +5,13 @@
     <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
     <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
 
-    <ul *ngIf="!loading && students.length > 0">
-        <li *ngFor="let student of students">
+    <div class="scroll-area" *ngIf="!loading && students.length > 0">
+        <ul>
+          <li *ngFor="let student of students">
             <strong>{{ student.firstname + " " + student.lastname }}</strong> - {{ student.email }}
-        </li>
-    </ul>
+          </li>
+        </ul>
+      </div>
 
     <div class="actions">
         <button (click)="sendReminderEmails()" [disabled]="students.length === 0 || loading">

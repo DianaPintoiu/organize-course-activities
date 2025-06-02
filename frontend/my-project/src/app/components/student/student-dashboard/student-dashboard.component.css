@@ -51,6 +51,9 @@
   border-color: #28a745;
   background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
 }
+.step-card.completed:not(:last-child) {
+  cursor: default;
+}
 
 .step-card.locked {
   opacity: 0.6;

@@ -55,6 +55,55 @@ def get_ta_by_id(user_id: int, db: Session = Depends(get_db)):
         return {"message": "User is not a TA or Professor"}
     return user
 
+# get student form preference by id
+@router.get("/student/preferences/{user_id}")
+def get_student_form_preferences(user_id: int, db: Session = Depends(get_db)):
+    user = crud_user.get_user_by_id(db, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    # Fetching form preferences
+    form_texts = (
+        db.query(FormPreference.text)
+        .join(UserFormPreference, FormPreference.form_preferences_id == UserFormPreference.form_preferences_id)
+        .filter(UserFormPreference.user_id == user_id)
+        .all()
+    )
+    print(form_texts)
+    if not form_texts:
+        return None
+    else:
+        return [f.text for f in form_texts]
+
+# get person preferences by id
+@router.get("/student/person-preferences/{user_id}")
+def get_student_person_preferences(user_id: int, db: Session = Depends(get_db)):
+    user = crud_user.get_user_by_id(db, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    # Fetching person preferences
+    person_preferences = user.preference_person if user.preference_person else None
+    return person_preferences
+
+# get selected activities by id
+@router.get("/student/selected-activities/{user_id}")
+def get_student_activity_preferences(user_id: int, db: Session = Depends(get_db)):
+    user = crud_user.get_user_by_id(db, user_id)
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    # Fetching activity preferences
+    activity_names = (
+        db.query(Activities.name)
+        .join(UserActivityPreferences, Activities.activity_id == UserActivityPreferences.activity_id)
+        .filter(UserActivityPreferences.user_id == user_id)
+        .all()
+    )
+    print(activity_names)
+    if not activity_names:
+        return None
+    else:
+        return [a.name for a in activity_names]
+
 # get all student preferences including activities, forms, person and ta from frontend
 @router.post("/student/submit-preferences/{user_id}")
 def post_student_preferences(

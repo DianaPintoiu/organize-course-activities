@@ -1,25 +1,21 @@
+import pandas as pd
 from app.database import SessionLocal
-from app.models.user import User
-from app.models.activity import Activities
 from app.models.user_activity_preferences import UserActivityPreferences
-import random
 
+df = pd.read_csv("csv/user_activity_preferences.csv")
 db = SessionLocal()
 
-users = db.query(User).all()
-activities = db.query(Activities).all()
+db.query(UserActivityPreferences).delete()
+db.commit()
 
-# For each user, randomly select 4 activities they prefer
-for user in users:
-    selected = random.sample(activities, k=min(4, len(activities)))
-    for activity in selected:
-        entry = UserActivityPreferences(
-            user_id=user.user_id,
-            activity_id=activity.activity_id
-        )
-        db.add(entry)
+for _, row in df.iterrows():
+    pref = UserActivityPreferences(
+        user_id=int(row["user_id"]),
+        activity_id=int(row["activity_id"]),
+    )
+    db.add(pref)
 
 db.commit()
 db.close()
 
-print("✅ User activity preferences inserted.")
+print("✅ UserActivityPreferences inserted successfully.")

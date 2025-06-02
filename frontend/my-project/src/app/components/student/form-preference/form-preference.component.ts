@@ -4,6 +4,7 @@ import { CommonModule } from "@angular/common"
 import { DragDropModule, type CdkDragDrop, moveItemInArray } from "@angular/cdk/drag-drop"
 import { ApiService } from "../../../services/api.service"
 import type { Preference } from "../../../models/interfaces"
+import { Activity } from "../../../models/interfaces"
 
 @Component({
   selector: "app-form-preference",
@@ -15,6 +16,7 @@ import type { Preference } from "../../../models/interfaces"
 export class FormPreferenceComponent implements OnInit {
   availablePreferences: Preference[] = []
   selectedPreferences: Preference[] = []
+  activities: Activity[] = []
   loading = false
 
   constructor(
@@ -28,9 +30,38 @@ export class FormPreferenceComponent implements OnInit {
 
   loadPreferences(): void {
     this.loading = true
+    // Fetch all activities from the backend
+    this.apiService.getActivities().subscribe({
+      next: (activities) => {
+        this.activities = activities || []
+        console.log("Activities loaded:", this.activities)
+      },
+      error: (error) => {
+        console.error("Error loading activities:", error)
+      },
+    })
     this.apiService.getFormPreferences().subscribe({
       next: (preferences) => {
-        this.availablePreferences = preferences
+        // Filter out preferences that are for other tas
+        const personPreferences = JSON.parse(localStorage.getItem("personPreferences") || "{}")
+        const ta = personPreferences.teachingAssistant
+        console.log("Teaching Assistant ID:", ta)
+        if (ta && this.activities?.length) {
+          this.availablePreferences = preferences.filter(pref => {
+            const activity = this.activities.find(a => a.activity_id === pref.activity_id);
+            if (!activity) return false; // skip if not found
+
+            // Only filter by TA if type is 'lab'
+            if (activity.type === 'lab') {
+              return activity.teaching_assistant === ta;
+            }
+
+            // Otherwise, include it
+            return true;
+          });
+        } else {
+          this.availablePreferences = preferences;
+        }
         this.loading = false
         console.log("Preferences loaded:", this.availablePreferences)
       },
@@ -66,6 +97,6 @@ export class FormPreferenceComponent implements OnInit {
 
     // Store preferences in local storage or service
     localStorage.setItem("selectedPreferences", JSON.stringify(this.selectedPreferences))
-    this.router.navigate(["student/person-preference"])
+    this.router.navigate(["student/activities"])
   }
 }

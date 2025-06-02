@@ -106,6 +106,6 @@ export class PersonPreferenceComponent implements OnInit {
     // Store in local storage or submit to backend
     localStorage.setItem("personPreferences", JSON.stringify(preferences))
     console.log("Preferences saved:", preferences)
-    this.router.navigate(["student/activities"])
+    this.router.navigate(["student/preferences"])
   }
 }

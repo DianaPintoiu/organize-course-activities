@@ -8,9 +8,12 @@ from app.crud.user_activities import create_user_activity
 from app.schemas.user_activities import UserActivityCreate
 from collections import defaultdict
 from datetime import datetime
-
+from app.models.user_activities import UserActivities
 
 def run_ifs_assignment(db: Session):
+    # Delete all existing user activities
+    db.query(UserActivities).delete()
+    db.commit()
     students = db.query(User).filter(User.role == "student").all()
     student_ids = [s.user_id for s in students]
     student_lookup = {s.user_id: s for s in students}
@@ -23,18 +26,11 @@ def run_ifs_assignment(db: Session):
     user_form_pref_map = defaultdict(set)
     for fp in form_pref_map:
         user_form_pref_map[fp.user_id].add(fp.form_preference.text.lower())
-    
-    # print("User Form Preference Map")
-    # print(user_form_pref_map)
 
     activity_form_pref_map = defaultdict(set)
     for f in db.query(FormPreference).all():
         activity_form_pref_map[f.activity_id].add(f.text.lower())
-    
-    # print("Activity Form Preference Map")
-    # print(activity_form_pref_map)
 
-    # Load all activity data including datetime list
     activity_data = {}
     for a in db.query(Activities).all():
         activity_data[a.activity_id] = {
@@ -48,8 +44,9 @@ def run_ifs_assignment(db: Session):
         }
 
     session_assignments = defaultdict(set)
+    activity_session_usage = defaultdict(set)
     user_schedule = defaultdict(set)
-    current_assignments = defaultdict(list)
+    current_assignments = defaultdict(list)  # (aid, dt) tuples
     best_assignments = {}
     conflict_stats = defaultdict(int)
     explanations = defaultdict(lambda: defaultdict(list))
@@ -65,28 +62,34 @@ def run_ifs_assignment(db: Session):
 
     def select_variable():
         for uid in student_ids:
-            if sum(activity_data[aid]["score"] for aid in current_assignments[uid]) < 4:
+            total_score = sum(activity_data[aid]["score"] for aid, _ in current_assignments[uid])
+            if total_score < 4:
                 return uid
         return None
 
     def can_assign(uid, aid, dt):
         student = student_lookup[uid]
-        if activity_data[aid]["type"] == "lab":
-            if student.teaching_assistant != activity_data[aid]["teaching_assistant"]:
-                return False
+        if activity_data[aid]["type"] == "lab" and student.teaching_assistant != activity_data[aid]["teaching_assistant"]:
+            return False
+
+        already = sum(activity_data[a]["score"] for a, _ in current_assignments[uid])
+        fits_score = (
+            activity_data[aid]["score"] == 5 and already == 0
+            or activity_data[aid]["score"] <= 4 - already
+        )
+        fits_capacity = len(session_assignments[(aid, dt)]) < activity_data[aid]["capacity"]
+
         return (
-            activity_data[aid]["score"] <= 4 - sum(activity_data[x]["score"] for x in current_assignments[uid])
+            fits_score
             and dt not in user_schedule[uid]
-            and aid not in current_assignments[uid]
+            and aid not in [a for a, _ in current_assignments[uid]]
+            and fits_capacity
         )
 
     def select_session(uid):
         scored_options = []
         preferred = set(user_activity_pref_map.get(uid, []))
-        form_based = set()
-        for aid, data in activity_data.items():
-            if user_form_pref_map[uid] & data["form_text"]:
-                form_based.add(aid)
+        form_based = {aid for aid, data in activity_data.items() if user_form_pref_map[uid] & data["form_text"]}
         candidate_ids = list(preferred) + list(form_based - preferred)
 
         for aid in candidate_ids:
@@ -95,20 +98,18 @@ def run_ifs_assignment(db: Session):
                     score = preference_score(uid, aid)
                     scored_options.append((aid, dt, score))
 
-        # Fallback: try any assignable activity
         if not scored_options:
             for aid, data in activity_data.items():
                 if aid in preferred or aid in form_based:
-                    continue  # already tried
+                    continue
                 for dt in data["dates"]:
                     if can_assign(uid, aid, dt):
-                        scored_options.append((aid, dt, 0))  # fallback, no score
+                        scored_options.append((aid, dt, 0))
 
         scored_options.sort(key=lambda x: -x[2])
         return (scored_options[0][0], scored_options[0][1]) if scored_options else (None, None)
 
-
-    for _ in range(2000):
+    for _ in range(5000):
         uid = select_variable()
         if uid is None:
             break
@@ -116,17 +117,17 @@ def run_ifs_assignment(db: Session):
         aid, dt = select_session(uid)
         if not aid or not dt:
             for aid_fallback, data in activity_data.items():
-                if aid_fallback in current_assignments[uid]:
+                if aid_fallback in [a for a, _ in current_assignments[uid]]:
                     continue
                 for dt_fallback in data["dates"]:
-                    total = sum(activity_data[x]["score"] for x in current_assignments[uid])
+                    total = sum(activity_data[a]["score"] for a, _ in current_assignments[uid])
                     if dt_fallback in user_schedule[uid]:
                         continue
                     if (total == 0 and data["score"] <= 5) or (total + data["score"] <= 4):
                         if can_assign(uid, aid_fallback, dt_fallback):
                             aid = aid_fallback
                             dt = dt_fallback
-                            break   
+                            break
                 if aid and dt:
                     break
             if not aid or not dt:
@@ -140,11 +141,9 @@ def run_ifs_assignment(db: Session):
                     friend_ids.append(fid)
             except (ValueError, TypeError):
                 continue
+
         assigned_group = []
-        if (
-            activity_data[aid]["multi_user_allowed"]
-            and len(session_assignments[(aid, dt)]) + 1 <= activity_data[aid]["capacity"]
-        ):
+        if activity_data[aid]["multi_user_allowed"]:
             for fid in friend_ids:
                 if fid != uid and can_assign(fid, aid, dt):
                     assigned_group.append(fid)
@@ -153,68 +152,61 @@ def run_ifs_assignment(db: Session):
                         break
 
         for fid in assigned_group:
-            current_assignments[fid].append(aid)
+            current_assignments[fid].append((aid, dt))
             session_assignments[(aid, dt)].add(fid)
             user_schedule[fid].add(dt)
+            activity_session_usage[aid].add(dt)
 
-        current_assignments[uid].append(aid)
+        current_assignments[uid].append((aid, dt))
         session_assignments[(aid, dt)].add(uid)
         user_schedule[uid].add(dt)
+        activity_session_usage[aid].add(dt)
 
-        total = sum(activity_data[x]["score"] for x in current_assignments[uid])
-        if total > 4:
+        total = sum(activity_data[a]["score"] for a, _ in current_assignments[uid])
+        has_5_point = any(activity_data[a]["score"] == 5 and len(current_assignments[uid]) == 1 for a, _ in current_assignments[uid])
+
+        if total > 4 and not has_5_point:
             removed = current_assignments[uid].pop(0)
+            removed_aid, removed_dt = removed
             for k in session_assignments:
-                if uid in session_assignments[k] and k[0] == removed:
+                if uid in session_assignments[k] and k == (removed_aid, removed_dt):
                     session_assignments[k].remove(uid)
-                    user_schedule[uid].discard(k[1])
+                    user_schedule[uid].discard(removed_dt)
+                    activity_session_usage[removed_aid].discard(removed_dt)
                     break
-            conflict_stats[(uid, removed)] += 1
-            explanations[uid][aid].append(("exceeds 4 points", removed))
+            conflict_stats[(uid, removed_aid)] += 1
+            explanations[uid][aid].append(("exceeds 4 points", removed_aid))
 
         for sid in current_assignments:
             if (
                 sid not in best_assignments
-                or sum(activity_data[aid]["score"] for aid in current_assignments[sid])
-                > sum(activity_data[aid]["score"] for aid in best_assignments.get(sid, []))
+                or sum(activity_data[a]["score"] for a, _ in current_assignments[sid])
+                > sum(activity_data[a]["score"] for a, _ in best_assignments.get(sid, []))
             ):
                 best_assignments[sid] = current_assignments[sid][:]
 
-    print("Assigned students")
+    print("✅ Assigned students")
     print(best_assignments)
     unassigned = [uid for uid in student_ids if not best_assignments.get(uid)]
     print(f"\n⚠️ Final unassigned students: {unassigned}")
 
-    print("\n👥 Students assigned with their preference person (same session):")
-    reverse_schedule = defaultdict(list)
-    for (aid, dt), user_ids in session_assignments.items():
-        for uid in user_ids:
-            reverse_schedule[uid].append((aid, dt))
+    activity_usage_summary = defaultdict(int)
+    for (aid, dt), assigned_users in session_assignments.items():
+        activity_usage_summary[aid] += len(assigned_users)
 
-    for uid in student_ids:
-        student = student_lookup[uid]
-        friend_emails = student.preference_person or []
-        friend_ids = []
-        for email in friend_emails:
-            for other_id, other_student in student_lookup.items():
-                if other_student.email == email:
-                    friend_ids.append(other_id)
-                    break
+    print("\n✅ Corrected Activity Assignment Summary:")
+    for aid, count in activity_usage_summary.items():
+        print(f"Activity {aid} has {count} total students assigned across all sessions")
 
-        user_sessions = set(reverse_schedule.get(uid, []))
-        shared_sessions = []
-        for fid in friend_ids:
-            if fid in reverse_schedule:
-                fid_sessions = set(reverse_schedule.get(fid, []))
-                shared = user_sessions & fid_sessions
-                shared_sessions.extend([(fid, aid, dt) for (aid, dt) in shared if activity_data[aid]["multi_user_allowed"]])
+    count = 0
+    for uid, assignments in best_assignments.items():
+        for aid, dt in assignments:
+            create_user_activity(db, UserActivityCreate(user_id=uid, activity_id=aid, assigned_date=dt))
+            count += 1
 
-        if shared_sessions:
-            for fid, aid, dt in shared_sessions:
-                print(f"✅ {student.firstname} (ID {uid}) and {student_lookup[fid].firstname} (ID {fid}) share activity {aid} at {dt}")
-        else:
-            if friend_ids:
-                for fid in friend_ids:
-                    print(f"❌ {student.firstname} (ID {uid}) and {student_lookup[fid].firstname} (ID {fid}) were not assigned together in any shared session.")
-
-    return {"assigned_users": len(best_assignments), "total_activities": sum(len(a) for a in best_assignments.values())}
+    return {
+        "assigned_users": len(best_assignments),
+        "total_activities": count,
+        "unassigned": unassigned,
+        "students_assigned_in_database": count,
+    }

@@ -2,6 +2,7 @@ import { Component, type OnInit } from "@angular/core"
 import { CommonModule } from "@angular/common"
 import { ApiService } from "../../../services/api.service"
 import type { Activity } from "../../../models/interfaces"
+import type { UserActivity } from "../../../models/interfaces"
 
 @Component({
   selector: "app-assigned-activities",
@@ -11,9 +12,10 @@ import type { Activity } from "../../../models/interfaces"
   styleUrls: ["./assigned-activities.component.css"],
 })
 export class AssignedActivitiesComponent implements OnInit {
-  assignedActivities: Activity[] = []
+  assignedActivities: UserActivity[] = []
   loading = false
-  studentId = 1 // TODO: Replace with actual student ID from authentication context
+  studentId = parseInt(localStorage.getItem("userId") || "0", 10) || 0
+  taMap: { [id: number]: string } = {}
 
   constructor(private apiService: ApiService) {}
 
@@ -22,17 +24,36 @@ export class AssignedActivitiesComponent implements OnInit {
   }
 
   loadAssignedActivities(): void {
-    this.loading = true
+    this.loading = true;
     this.apiService.getAssignedActivities(this.studentId).subscribe({
-      next: (activities) => {
-        this.assignedActivities = activities
-        this.loading = false
+      next: (assignedActivitiesFromDB: UserActivity[]) => {
+        console.log("Assigned Activities:", assignedActivitiesFromDB);
+        this.assignedActivities = assignedActivitiesFromDB;
+        this.loading = false;
       },
       error: (error) => {
-        console.error("Error loading assigned activities:", error)
-        this.loading = false
+        console.error("Error loading assigned activities:", error);
+        this.loading = false;
       },
-    })
+    });
+  }
+
+  getTaById(taId: number | null | undefined): string {
+    if (taId == null) return "No teaching assistant"
+  
+    if (!this.taMap[taId]) {
+      this.apiService.getProfbyId(taId).subscribe({
+        next: (ta) => {
+          this.taMap[taId] = `${ta.firstname} ${ta.lastname}`
+        },
+        error: () => {
+          this.taMap[taId] = "Unavailable"
+        },
+      })
+      return "Loading..."
+    }
+  
+    return this.taMap[taId]
   }
 
   formatDate(date: Date | undefined): string {

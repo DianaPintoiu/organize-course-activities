@@ -47,7 +47,7 @@ export class ActivityPreferenceComponent implements OnInit {
         } else {
           this.availableActivities = activities
         }
-        this.filteredActivities = activities // Initialize filtered activities
+        this.filteredActivities = this.availableActivities // Initialize filtered activities
         this.loading = false
         console.log("Activities loaded:", this.availableActivities)
       },

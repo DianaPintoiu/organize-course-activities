@@ -14,6 +14,10 @@ def create_activity(db: Session, activity: ActivityCreate):
 def get_activities(db: Session):
     return db.query(Activities).all()
 
+# get activity by id
+def get_activity_by_id(db: Session, activity_id: int):
+    return db.query(Activities).filter(Activities.activity_id == activity_id).first()
+
 # it should update all fields of the activity
 def update_activity(db: Session, activity_id: int, activity: ActivityCreate):
     db_activity = db.query(Activities).filter(Activities.activity_id == activity_id).first()
