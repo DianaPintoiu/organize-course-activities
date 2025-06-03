@@ -9,6 +9,7 @@ from app.schemas.user_activities import UserActivityCreate
 from collections import defaultdict
 from datetime import datetime
 from app.models.user_activities import UserActivities
+from app.scripts.send_reminder_scheduler import start_reminder_scheduler
 
 def run_ifs_assignment(db: Session):
     # Delete all existing user activities
@@ -203,7 +204,8 @@ def run_ifs_assignment(db: Session):
         for aid, dt in assignments:
             create_user_activity(db, UserActivityCreate(user_id=uid, activity_id=aid, assigned_date=dt))
             count += 1
-
+    if count > 0:
+        start_reminder_scheduler()
     return {
         "assigned_users": len(best_assignments),
         "total_activities": count,
