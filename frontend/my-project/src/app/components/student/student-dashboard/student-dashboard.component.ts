@@ -54,7 +54,7 @@ export class StudentDashboardComponent implements OnInit {
     this.apiService.getPersonPreferences(this.student_id).subscribe({
       next: (personPreferences) => {
         if (personPreferences) {
-          this.completedSteps[1] = true
+          this.completedSteps[0] = true
           console.log("Person Preferences:", personPreferences)
         } else {
           this.completedSteps[0] = false
