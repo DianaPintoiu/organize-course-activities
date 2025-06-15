@@ -42,7 +42,7 @@ def get_tas(db: Session = Depends(get_db)):
 def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
     user = crud_user.get_user_by_id(db, user_id)
     if not user:
-        return {"message": "User not found"}
+        raise HTTPException(status_code=404, detail="User not found")
     return user
 
 # get prof/ta by id
@@ -50,9 +50,9 @@ def get_user_by_id(user_id: int, db: Session = Depends(get_db)):
 def get_ta_by_id(user_id: int, db: Session = Depends(get_db)):
     user = crud_user.get_user_by_id(db, user_id)
     if not user:
-        return {"message": "User not found"}
+        raise HTTPException(status_code=404, detail="User not found")
     if user.role not in ["ta", "professor"]:
-        return {"message": "User is not a TA or Professor"}
+        raise HTTPException(status_code=404, detail="User is not a TA or Professor")
     return user
 
 # get student form preference by id

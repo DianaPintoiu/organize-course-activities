@@ -59,7 +59,6 @@ export class CreateActivityComponent implements OnInit {
     this.apiService.getTeachingAssistants().subscribe({
       next: (tas) => {
         this.teachingAssistants = tas
-        console.log("Teaching assistants loaded:", this.teachingAssistants)
       },
       error: (error) => {
         console.error("Error loading teaching assistants:", error)

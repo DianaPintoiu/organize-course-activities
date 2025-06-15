@@ -38,9 +38,7 @@ export class ActivityPreferenceComponent implements OnInit {
         // only show lab activities that have the same TA as the logged-in user
         const personPreferences = JSON.parse(localStorage.getItem("personPreferences") || "{}")
         const ta = personPreferences.teachingAssistant 
-        console.log("Teaching Assistant ID:", ta) 
         if (ta) {
-          console.log("Here")
           this.availableActivities = activities.filter(
             (activity) => (activity.type === "lab" && activity.teaching_assistant == ta) || activity.type === "curs" ,
           )
@@ -49,7 +47,6 @@ export class ActivityPreferenceComponent implements OnInit {
         }
         this.filteredActivities = this.availableActivities // Initialize filtered activities
         this.loading = false
-        console.log("Activities loaded:", this.availableActivities)
       },
       error: (error) => {
         console.error("Error loading activities:", error)

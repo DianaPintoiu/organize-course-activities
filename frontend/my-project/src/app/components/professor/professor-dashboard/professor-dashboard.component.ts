@@ -59,7 +59,6 @@ export class ProfessorDashboardComponent implements OnInit {
         this.stats.totalStudents = students?.length || 0
         this.stats.submittedPreferences = this.loadSubmittedPreferences().length || 0
         this.loading = false
-        console.log("Stats loaded:", this.stats)
       })
       .catch((error) => {
         console.error("Error loading dashboard stats:", error)

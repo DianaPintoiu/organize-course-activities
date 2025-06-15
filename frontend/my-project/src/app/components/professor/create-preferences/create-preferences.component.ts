@@ -4,7 +4,6 @@ import { Router } from "@angular/router"
 import { CommonModule } from "@angular/common"
 import { ApiService } from "../../../services/api.service"
 import type { Activity, Preference } from "../../../models/interfaces"
-import { text } from "stream/consumers"
 
 @Component({
   selector: "app-create-preferences",

@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 
 # Load the CSV
-df = pd.read_csv("csv/activities.csv")
+df = pd.read_csv("csv/activities_new_dates.csv")
 
 db = SessionLocal()
 # Optional: clear table before inserting (use with caution!)

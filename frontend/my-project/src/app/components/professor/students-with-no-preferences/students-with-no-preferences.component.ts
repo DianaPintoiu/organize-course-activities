@@ -30,7 +30,6 @@ export class StudentsWithNoPreferencesComponent implements OnInit {
       next: (data) => {
         this.students = data;
         this.loading = false;
-        console.log('Students with no preferences:', this.students);
         if (this.students.length === 0) {
           this.successMessage = 'All students have submitted their preferences.';
         }

@@ -27,7 +27,6 @@ export class AssignedActivitiesComponent implements OnInit {
     this.loading = true;
     this.apiService.getAssignedActivities(this.studentId).subscribe({
       next: (assignedActivitiesFromDB: UserActivity[]) => {
-        console.log("Assigned Activities:", assignedActivitiesFromDB);
         this.assignedActivities = assignedActivitiesFromDB;
         this.loading = false;
       },

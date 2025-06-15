@@ -24,7 +24,6 @@ export class StudentDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     console.log("StudentDashboardComponent ngOnInit called")
-    console.log("Local Storage", localStorage)
     this.checkCompletedSteps()
     this.getStudentbyId()
   }
@@ -35,8 +34,6 @@ export class StudentDashboardComponent implements OnInit {
         this.student = student
         this.studentName = `${student.firstname} ${student.lastname}`
         localStorage.setItem("student", JSON.stringify(this.student))
-        console.log("Student data saved to localStorage:", localStorage)
-        console.log("Student data loaded:", this.student)
       },
       error: (error) => {
         console.error("Error loading student data:", error)
@@ -55,7 +52,6 @@ export class StudentDashboardComponent implements OnInit {
       next: (personPreferences) => {
         if (personPreferences) {
           this.completedSteps[0] = true
-          console.log("Person Preferences:", personPreferences)
         } else {
           this.completedSteps[0] = false
         }
@@ -70,7 +66,6 @@ export class StudentDashboardComponent implements OnInit {
       next: (preferences) => {
         if (preferences) {
           this.completedSteps[1] = true
-          console.log("Student Preferences:", preferences)
         } else {
           this.completedSteps[1] = false
         }
@@ -85,7 +80,6 @@ export class StudentDashboardComponent implements OnInit {
       next: (activities) => {
         if (activities && activities.length > 0) {
           this.completedSteps[2] = true
-          console.log("Activities loaded:", activities)
         } else {
           this.completedSteps[2] = false
         }

@@ -11,11 +11,25 @@ from datetime import datetime
 from app.models.user_activities import UserActivities
 from app.scripts.send_reminder_scheduler import start_reminder_scheduler
 
-def run_ifs_assignment(db: Session):
+
+_selected_student_ids = None
+
+def filter_students_by_ids(ids):
+    global _selected_student_ids
+    if ids is not None:
+        _selected_student_ids = set(ids)
+    else:
+        _selected_student_ids = None
+
+def run_ifs_assignment(db: Session, benchmarking_mode=False):
     # Delete all existing user activities
     db.query(UserActivities).delete()
     db.commit()
-    students = db.query(User).filter(User.role == "student").all()
+    students = db.query(User).filter(User.role == "student")
+    # Filter students by selected IDs if provided (Used for benchmarking)
+    if _selected_student_ids is not None:
+        students = students.filter(User.user_id.in_(_selected_student_ids))
+    students = students.all()
     student_ids = [s.user_id for s in students]
     student_lookup = {s.user_id: s for s in students}
 
@@ -138,7 +152,7 @@ def run_ifs_assignment(db: Session):
         for val in (student_lookup[uid].preference_person or []):
             try:
                 fid = int(val)
-                if fid != uid:
+                if fid != uid and fid in student_lookup:
                     friend_ids.append(fid)
             except (ValueError, TypeError):
                 continue
@@ -195,16 +209,16 @@ def run_ifs_assignment(db: Session):
     for (aid, dt), assigned_users in session_assignments.items():
         activity_usage_summary[aid] += len(assigned_users)
 
-    print("\n✅ Corrected Activity Assignment Summary:")
-    for aid, count in activity_usage_summary.items():
-        print(f"Activity {aid} has {count} total students assigned across all sessions")
+    # print("\n✅ Corrected Activity Assignment Summary:")
+    # for aid, count in activity_usage_summary.items():
+    #     print(f"Activity {aid} has {count} total students assigned across all sessions")
 
     count = 0
     for uid, assignments in best_assignments.items():
         for aid, dt in assignments:
             create_user_activity(db, UserActivityCreate(user_id=uid, activity_id=aid, assigned_date=dt))
             count += 1
-    if count > 0:
+    if count > 0 and not benchmarking_mode:
         start_reminder_scheduler()
     return {
         "assigned_users": len(best_assignments),

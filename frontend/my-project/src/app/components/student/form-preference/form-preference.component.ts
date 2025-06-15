@@ -34,7 +34,6 @@ export class FormPreferenceComponent implements OnInit {
     this.apiService.getActivities().subscribe({
       next: (activities) => {
         this.activities = activities || []
-        console.log("Activities loaded:", this.activities)
       },
       error: (error) => {
         console.error("Error loading activities:", error)
@@ -45,7 +44,6 @@ export class FormPreferenceComponent implements OnInit {
         // Filter out preferences that are for other tas
         const personPreferences = JSON.parse(localStorage.getItem("personPreferences") || "{}")
         const ta = personPreferences.teachingAssistant
-        console.log("Teaching Assistant ID:", ta)
         if (ta && this.activities?.length) {
           this.availablePreferences = preferences.filter(pref => {
             const activity = this.activities.find(a => a.activity_id === pref.activity_id);
@@ -63,7 +61,6 @@ export class FormPreferenceComponent implements OnInit {
           this.availablePreferences = preferences;
         }
         this.loading = false
-        console.log("Preferences loaded:", this.availablePreferences)
       },
       error: (error) => {
         console.error("Error loading preferences:", error)

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { StudentsWithNoPreferencesComponent } from './students-with-no-preferences.component';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
 
 describe('StudentsWithNoPreferencesComponent', () => {
   let component: StudentsWithNoPreferencesComponent;
@@ -8,9 +9,12 @@ describe('StudentsWithNoPreferencesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StudentsWithNoPreferencesComponent]
-    })
-    .compileComponents();
+      imports: [StudentsWithNoPreferencesComponent],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting()
+      ]
+    }).compileComponents();
 
     fixture = TestBed.createComponent(StudentsWithNoPreferencesComponent);
     component = fixture.componentInstance;

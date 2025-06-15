@@ -40,7 +40,6 @@ export class PersonPreferenceComponent implements OnInit {
         this.teachingAssistants = tas || []
         this.filteredStudents = [...this.students]
         this.loading = false
-        console.log(this.teachingAssistants)
       })
       .catch((error) => {
         console.error("Error loading data:", error)
