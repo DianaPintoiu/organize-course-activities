@@ -94,6 +94,12 @@ export class ProfessorDashboardComponent implements OnInit {
     console.log("Navigating to calendar")
     this.router.navigate(["/professor/calendar"])
   }
+
+  navigateToAddStudents(): void {
+    console.log("Navigating to add students")
+    this.router.navigate(["/professor/add-students"])
+  }
+
   navigateToStudentsWithNoPreferences(): void {
     console.log("Navigating to students with no preferences")
     this.router.navigate(["/professor/students-with-no-preferences"])

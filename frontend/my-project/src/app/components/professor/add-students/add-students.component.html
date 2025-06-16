@@ -1,0 +1,28 @@
+<div class="container">
+    <h2 class="section-title">Add a Student</h2>
+    <form [formGroup]="studentForm" (ngSubmit)="onAddStudent()">
+      <div class="form-row">
+        <label>First Name *</label>
+        <input type="text" formControlName="firstname" placeholder="Enter first name" />
+      </div>
+  
+      <div class="form-row">
+        <label>Last Name *</label>
+        <input type="text" formControlName="lastname" placeholder="Enter last name" />
+      </div>
+  
+      <div class="form-row">
+        <label>Email *</label>
+        <input type="email" formControlName="email" placeholder="Enter email" />
+      </div>
+  
+      <button type="submit" [disabled]="studentForm.invalid">Add Student</button>
+    </form>
+  
+    <!-- <hr /> -->
+  
+    <h2 class="section-title2">Upload Students via CSV</h2>
+    <input type="file" (change)="onFileSelected($event)" />
+    <button (click)="uploadCSV()" [disabled]="!csvFile">Upload CSV</button>
+</div>
+  

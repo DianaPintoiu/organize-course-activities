@@ -15,6 +15,7 @@ import { CreateActivityComponent } from "./components/professor/create-activity/
 import { ActivityCalendarComponent } from "./components/professor/activity-calendar/activity-calendar.component"
 import { CreatePreferencesComponent } from "./components/professor/create-preferences/create-preferences.component"
 import { StudentsWithNoPreferencesComponent } from "./components/professor/students-with-no-preferences/students-with-no-preferences.component"
+import { AddStudentsComponent } from "./components/professor/add-students/add-students.component"
 
 // Authentication Components
 import { LoginComponent } from "./components/auth/login/login.component"
@@ -45,6 +46,7 @@ export const routes: Routes = [
   { path: "professor/create-activity", component: CreateActivityComponent },
   { path: "professor/create-preferences", component: CreatePreferencesComponent },
   { path: "professor/calendar", component: ActivityCalendarComponent },
+  { path: "professor/add-students", component: AddStudentsComponent },
   { path: "professor/students-with-no-preferences", component: StudentsWithNoPreferencesComponent},
 
   // Wildcard route - must be last

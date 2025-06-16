@@ -38,6 +38,14 @@ export interface Preference {
     firstname: string;
     lastname: string;
   }
+
+  export interface StudentData {
+    firstname: string;
+    lastname: string;
+    email: string;
+    password_hash: string;
+    role: string;
+  }
   
   export interface TeachingAssistant {
     user_id: number;

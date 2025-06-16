@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
 import { HttpClient } from "@angular/common/http"
 import { type Observable, of } from "rxjs"
-import type { Preference, Activity, Student, TeachingAssistant, UserActivity } from "../models/interfaces"
+import type { Preference, Activity, Student, TeachingAssistant, UserActivity, StudentData } from "../models/interfaces"
 
 @Injectable({
   providedIn: "root",
@@ -128,6 +128,16 @@ export class ApiService {
     return this.http.delete(`${this.baseUrl}/activities/${activityId}/schedule?date=${date.toISOString()}`);
   }
 
+  // add student to db
+  addStudent(student: StudentData): Observable<StudentData> {
+    console.log("Adding student:", student)
+    return this.http.post<StudentData>(`${this.baseUrl}/users/students`, student);
+  }
+  // add students from csv to db
+  addStudentsFromCSV(formData: FormData): Observable<any> {
+    console.log("Adding students from CSV file")
+    return this.http.post(`${this.baseUrl}/users/students/upload`, formData);
+  }
   sendEmailsToStudentsWithoutPreferences(emails: string[]): Observable<Student[]> {
     console.log("Sending reminder emails to students without preferences")
     return this.http.post<Student[]>(`${this.baseUrl}/users/send-reminder`, { emails });

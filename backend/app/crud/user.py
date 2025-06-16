@@ -1,3 +1,4 @@
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.models.user import User
 from app.models.user_form_preferences import UserFormPreference
@@ -24,6 +25,9 @@ def get_student_users(db: Session):
 
 def get_user_by_id(db: Session, user_id: int):
     return db.query(User).filter(User.user_id == user_id).first()
+
+def get_user_by_email(db: Session, email: str):
+    return db.query(User).filter(User.email == email).first()
 
 def get_all_student_preferences(db: Session):
     return (
@@ -80,3 +84,15 @@ def save_student_preferences(db: Session, user_id: int, payload):
 
     db.commit()
     return user
+
+def hash_password(password: str):
+    from passlib.context import CryptContext
+    pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+    return pwd_context.hash(password)
+
+def delete_all_students(db: Session):
+    # Only do this once because students have preferences in other tables
+    # This will delete all students and their preferences
+    # db.execute(text("TRUNCATE TABLE \"user\" RESTART IDENTITY CASCADE;"))
+    db.query(User).filter(User.role == 'student').delete()
+    db.commit()
