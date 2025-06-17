@@ -1,5 +1,5 @@
 from typing import List
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 
 class UserBase(BaseModel):
     email: str
@@ -22,3 +22,9 @@ class UserOut(UserBase):
 
 class EmailList(BaseModel):
     emails: List[str]
+
+class AdminCreate(BaseModel):
+    firstname: str
+    lastname: str
+    email: EmailStr
+    password: str

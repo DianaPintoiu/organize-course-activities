@@ -39,7 +39,12 @@ export class LoginComponent {
           this.router.navigate(['/student']);
         } else if (role === 'ta' || role === 'professor') {
           this.router.navigate(['/professor']);
-        } else {
+        } else 
+        if (role === 'admin') {
+          this.router.navigate(['/admin']);
+        }
+        else
+        {
           this.errorMessage = 'Unknown role';
         }
       },

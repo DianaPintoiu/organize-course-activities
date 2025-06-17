@@ -4,6 +4,8 @@ import { AuthService } from '../../../services/auth.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { ApiService } from '../../../services/api.service';
 
 @Component({
   selector: 'app-register',
@@ -17,12 +19,16 @@ export class RegisterComponent {
   errorMessage: string = '';
   showPassword = false;
   loading = false;
+  token: string = '';
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
-    public router: Router
+    public router: Router,
+    private route: ActivatedRoute,
+    private apiService: ApiService,
   ) {
+    this.token = this.route.snapshot.queryParamMap.get('token') || '';
     this.registerForm = this.fb.group({
       firstname: ['', Validators.required],
       lastname: ['', Validators.required],
@@ -33,11 +39,12 @@ export class RegisterComponent {
   }
 
   onSubmit(): void {
+    if (!this.token) return;
     if (this.registerForm.invalid) return;
 
     this.loading = true;
     const { firstname, lastname, email, password, role } = this.registerForm.value;
-    this.authService.register(firstname, lastname, email, password, role).subscribe({
+    this.authService.register(firstname, lastname, email, password, role, this.token).subscribe({
       next: () => {
         this.router.navigate(['/login'])
         this.loading = false;

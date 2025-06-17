@@ -1,12 +1,12 @@
 from sqlalchemy.exc import IntegrityError
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from app.database import SessionLocal
 from app.models.user import User
 from app.schemas.auth import Token, UserRegister, LoginRequest, ResetPasswordRequest, ForgotPasswordRequest, LoginResponse
 from app.utils.auth_utils import authenticate_user, create_access_token, get_password_hash
-from app.utils.token import create_reset_token, verify_reset_token
+from app.utils.token import create_reset_token, verify_reset_token, create_registration_token, verify_registration_token
 from app.utils.email import send_reset_email
 from datetime import timedelta
 
@@ -18,6 +18,11 @@ def get_db():
         yield db
     finally:
         db.close()
+
+@router.get("/generate-registration-token")
+def generate_registration_token_api():
+    token = create_registration_token()
+    return {"registration_link": f"http://localhost:4200/register?token={token}"}
 
 @router.post("/login", response_model=LoginResponse)
 def login(request: LoginRequest, db: Session = Depends(get_db)):
@@ -41,7 +46,10 @@ def login(request: LoginRequest, db: Session = Depends(get_db)):
     return {"access_token": token, "token_type": "bearer", "role": user.role, "user_id": user.user_id}
 
 @router.post("/register", response_model=Token)
-def register(user: UserRegister, db: Session = Depends(get_db)):
+def register(user: UserRegister, token: str = Query(...), db: Session = Depends(get_db)):
+    # Verify the registration token
+    if not verify_registration_token(token):
+        raise HTTPException(status_code=403, detail="Invalid or expired registration token")
     existing = db.query(User).filter(User.email == user.email).first()
     if existing:
         raise HTTPException(status_code=400, detail="Email already registered")

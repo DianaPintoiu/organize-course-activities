@@ -11,7 +11,6 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
-  // Mock data for development - replace with real API calls
   getFormPreferences(): Observable<Preference[]> {
     return this.http.get<Preference[]>(`${this.baseUrl}/form-preferences`);
   }

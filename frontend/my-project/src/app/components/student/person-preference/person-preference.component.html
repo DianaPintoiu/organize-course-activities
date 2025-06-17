@@ -8,7 +8,7 @@
       <!-- Person Selection -->
       <div class="section">
         <h2>Preferred People ({{ selectedPersons.length }}/{{ maxPersons }})</h2>
-        
+        <h3>Select students with whom you'd like to work with for activities that have multiple people.</h3>
         <div class="search-container">
           <input 
             type="text" 
@@ -47,6 +47,7 @@
       <!-- Teaching Assistant Selection -->
       <div class="section">
         <h2>Select Teaching Assistant</h2>
+        <h3>Choose the teaching assistant you've been assigned to for the lab part.</h3>
         <div class="ta-grid">
           <div 
             *ngFor="let ta of teachingAssistants" 

@@ -29,7 +29,7 @@ export class AuthService {
     }));
   }
 
-  register(firstname: string, lastname: string, email: string, password: string, role: string): Observable<LoginResponse> {
+  register(firstname: string, lastname: string, email: string, password: string, role: string, token: string): Observable<LoginResponse> {
     const user = {
       email: email,
       password: password,
@@ -37,8 +37,7 @@ export class AuthService {
       lastname: lastname,
       role: role
     };
-    console.log(user);
-    return this.http.post<LoginResponse>('http://localhost:8000/auth/register', user).pipe(tap(res => {
+    return this.http.post<LoginResponse>(`http://localhost:8000/auth/register?token=${token}`, user).pipe(tap(res => {
       localStorage.setItem(this.tokenKey, res.access_token);
       localStorage.setItem(this.roleKey, res.role);
       this.currentUserSubject.next(res.access_token);

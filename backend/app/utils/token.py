@@ -17,3 +17,16 @@ def verify_reset_token(token: str):
         return payload.get("sub")
     except JWTError:
         return None
+
+def create_registration_token():
+    expire = datetime.utcnow() + timedelta(days=1)
+    to_encode = {"purpose": "registration", "exp": expire}
+    return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
+
+def verify_registration_token(token: str) -> bool:
+    from jose import JWTError
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
+        return payload.get("purpose") == "registration"
+    except JWTError:
+        return False

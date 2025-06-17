@@ -16,6 +16,10 @@
   font-size: 2.5rem;
   margin-bottom: 10px;
 }
+.header h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
 
 .header p {
   font-size: 1.1rem;
@@ -43,8 +47,14 @@
   flex-direction: column;
 }
 
-.available-preferences h2,
-.selected-preferences h2 {
+.available-preferences h2 {
+  color: #2c5aa0;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  margin-top: 0; /* Ensure consistent top margin */
+}
+
+.section-header h2 {
   color: #2c5aa0;
   margin-bottom: 15px;
   font-size: 1.5rem;
