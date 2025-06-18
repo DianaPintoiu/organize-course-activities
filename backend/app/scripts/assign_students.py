@@ -10,6 +10,7 @@ from collections import defaultdict
 from datetime import datetime
 from app.models.user_activities import UserActivities
 from app.scripts.send_reminder_scheduler import start_reminder_scheduler
+from app.scripts.export_to_excel import export_assignments_to_excel
 
 
 _selected_student_ids = None
@@ -220,6 +221,8 @@ def run_ifs_assignment(db: Session, benchmarking_mode=False):
             count += 1
     if count > 0 and not benchmarking_mode:
         start_reminder_scheduler()
+        print("Expoting assignments to Excel...")
+        export_assignments_to_excel(db)
     return {
         "assigned_users": len(best_assignments),
         "total_activities": count,

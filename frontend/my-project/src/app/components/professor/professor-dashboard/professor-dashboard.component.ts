@@ -119,4 +119,20 @@ export class ProfessorDashboardComponent implements OnInit {
       })
     }
   }
+  downloadAssignmentsExcel(): void {
+    this.apiService.downloadAssignmentsExcel().subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'assigned_activities.xlsx';
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (error) => {
+        console.error("Error downloading Excel file:", error);
+        alert("Failed to download Excel file. Please make sure the algorithm was run first.");
+      },
+    });
+  }
 }

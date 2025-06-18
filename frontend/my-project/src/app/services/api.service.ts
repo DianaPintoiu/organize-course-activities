@@ -144,7 +144,13 @@ export class ApiService {
 
   runAlgorithm(): Observable<any> {
     console.log("Running assignment algorithm")
-    // return of({ success: true, message: "Algorithm executed successfully" })
     return this.http.post(`${this.baseUrl}/algorithm/run`, {});
+  }
+
+  // Download assignments as Excel file
+  downloadAssignmentsExcel(): Observable<Blob> {
+    return this.http.get('http://localhost:8000/algorithm/assignments/download', {
+      responseType: 'blob'
+    });
   }
 }

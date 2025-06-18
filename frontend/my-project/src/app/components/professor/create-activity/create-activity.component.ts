@@ -73,6 +73,9 @@ export class CreateActivityComponent implements OnInit {
       if (this.editingActivity) {
         // Update existing activity
         const updatedActivity = { ...this.editingActivity, ...activityData }
+        if (updatedActivity.teaching_assistant === "") {
+          updatedActivity.teaching_assistant = undefined
+        }
         this.apiService.updateActivity(updatedActivity).subscribe({
           next: (activity) => {
             const index = this.activities.findIndex((a) => a.activity_id === activity.activity_id)
