@@ -1,10 +1,121 @@
-# Licenta
+# Support Platform for Organizing Course Activities
+
+Bachelor’s Thesis Project – 2025  
+Politehnica University of Bucharest  
+
+## Overview
+This project presents a web-based platform designed to improve the process of organizing and assigning activities within a university course.
+
+The platform enables:
+- Professors to create and manage activities
+- Students to submit their preferences
+- Automatic allocation of students to activities using an optimization algorithm
+
+The system replaces inefficient manual solutions (e.g., Google Sheets), eliminating issues such as data overwriting, system crashes, and unfair allocation.
+
+---
+
+## Features
+
+### Student
+- Submit preferences for activities
+- Select learning objectives (statements)
+- View assigned activities
+- Receive email notifications
+
+### Professor / Admin
+- Create, update, and manage activities
+- Manage students and preferences
+- Run allocation algorithm
+- Send reminders to students
+
+### System
+- Preference-based activity allocation
+- Role-based access control
+- Email notification service
+- Scalable architecture (~200 concurrent users)
+
+---
+
+## Allocation Algorithm
+
+The core of the system is a **preference-based allocation algorithm** that:
+
+- Assigns students to activities based on:
+  - Activity preferences
+  - Learning objectives (statements)
+  - System constraints (capacity, availability)
+- Maximizes fairness and satisfaction
+- Ensures all students receive enough activities for maximum score
+
+Inspired by optimization techniques such as:
+- Hill Climbing
+- Constraint Satisfaction approaches
+
+---
+
+## Architecture
+
+The application follows a **client-server architecture**:
 
 
-## Project status
+- Frontend: User interface for students and professors
+- Backend: Business logic, authentication, allocation algorithm
+- Database: Stores users, activities, preferences
 
-Starting implementation for the Iterative Forward Search Algorithm (IFS)
+---
+
+## Technologies
 
 
-Based on this pdf document that i attached below (Iterative_Forward_Search_Algorithm_Combining_Local (6) ) and this database architecture that I've attached in this picture, can you make an algorithm that would put users with the role of students based on their activity preferences -> in the db it will be shown in the user_activities (I will attach below a list of an example  preferences that can be) and based on what a form_preferences (this will be a field in the db for the preferences shown and for what each preference is the best activity to be assigned to the user(student). The user should have  activities that add up to maximum of 4 points (if they choose the activity with 5 points, then they will get that one and not another). Each activity will be written by a user with the role admin/professor and will have multiple dates and a number of maximum activities overall. This is fully customizable by the professor/admin. 
-I will attach an excel with the activities, the number of people possible per activity, scores per activity and duration of activity. Users with the role students are able to choose the person they want to have those activities with. 
+- Frontend:  Angular
+- Backend: Python, FastAPI
+- Database: PostgreSQL
+- Other: REST APIs, Email Service
+
+---
+
+## Motivation
+
+The project was based on real student feedback:
+
+- System crashes in Google Sheets  
+- Data overwriting between users  
+- Unfair "first come, first served" allocation  
+- Students unable to complete required activities  
+
+This platform solves these issues through automation and optimization.
+
+---
+
+## Results
+
+- Improved fairness in activity allocation  
+- Eliminated data conflicts and overwriting  
+- Increased usability and user satisfaction  
+- Supports up to ~200 concurrent users  
+
+---
+
+## Future Improvements
+
+- Calendar integration (Google Calendar)
+- Activity swapping between students
+- Real-time notifications
+- Advanced optimization algorithms
+
+---
+
+
+
+## Author
+
+**Alina-Diana Pintoiu**  
+Bachelor’s Degree in Computer Science  
+Politehnica University of Bucharest  
+
+---
+
+## License
+
+This project is for academic purposes.
