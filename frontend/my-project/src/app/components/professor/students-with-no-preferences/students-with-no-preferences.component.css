@@ -1,0 +1,90 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  
+    display: flex;
+    flex-direction: column;
+    height: 80vh;
+}
+
+.scroll-area {
+    overflow-y: auto;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    color: #2c5aa0;
+    margin-bottom: 1rem;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+
+button {
+    background-color: #2c5aa0;
+    color: white;
+    border: none;
+    padding: 0.8rem 2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.loading,
+.error,
+.success {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.error {
+    color: #dc3545;
+}
+
+.success {
+    color: #28a745;
+}
+
+.actions {
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+        height: 100vh;
+        border-radius: 0;
+    }
+
+    button {
+        width: 100%;
+    }
+}

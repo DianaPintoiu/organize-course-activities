@@ -1,0 +1,138 @@
+<div class="activity-container">
+  <div class="header">
+    <h1>Select Your Activity Preferences</h1>
+    <p>Choose and order your preferred activities</p>
+  </div>
+
+  <div class="content" *ngIf="!loading">
+    <div class="available-activities">
+      <div class="section-header">
+        <h2>Available Activities</h2>
+        
+        <!-- Search Bar -->
+        <div class="search-container">
+          <div class="search-input-wrapper">
+            <input 
+              type="text" 
+              class="search-input"
+              placeholder="Search activities by name, type, or description..."
+              [value]="searchTerm"
+              (input)="onSearchChange($event)">
+            <button 
+              *ngIf="searchTerm" 
+              class="clear-search-btn"
+              (click)="clearSearch()"
+              title="Clear search">
+              ✕
+            </button>
+          </div>
+          <div class="search-results-info" *ngIf="searchTerm">
+            Showing {{ filteredActivities.length }} of {{ availableActivities.length }} activities
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Activity Grid -->
+      <div class="activity-grid-container">
+        <div class="activity-grid">
+          <div 
+            *ngFor="let activity of filteredActivities" 
+            class="activity-card"
+            [class.selected]="isSelected(activity)"
+            (click)="toggleActivity(activity)">
+            <h3>{{ activity.name }}</h3>
+            <p *ngIf="activity.description" class="description">{{ activity.description }}</p>
+            <div class="activity-details">
+              <span class="detail"><strong>Duration:</strong> {{ activity.duration }} min</span>
+              <span class="detail"><strong>People per Activity:</strong> {{ activity.no_of_people_per_activity }}</span>
+              <span class="detail"><strong>Score:</strong> {{ activity.activity_score }}</span>
+              <span class="detail"><strong>Type:</strong> {{ activity.type }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- No Search Results -->
+        <div class="empty-state" *ngIf="searchTerm && filteredActivities.length === 0">
+          <p>No activities found matching "{{ searchTerm }}"</p>
+          <button class="clear-search-btn-large" (click)="clearSearch()">
+            Clear Search
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="selected-activities" *ngIf="selectedActivities.length > 0">
+      <div class="section-header">
+        <h2>Your Activity Preferences ({{ selectedActivities.length }})</h2>
+        <div class="preferences-header-content">
+          <p class="drag-hint">Drag to reorder by preference</p>
+        </div>
+      </div>
+      
+      <!-- Scrollable Selected Activities -->
+      <div class="selected-activities-container">
+        <div 
+          cdkDropList 
+          class="activity-list"
+          (cdkDropListDropped)="drop($event)">
+          <div 
+            *ngFor="let activity of selectedActivities; let i = index" 
+            class="selected-activity-item"
+            cdkDrag>
+            <span class="order-number">{{ i + 1 }}</span>
+            <div class="activity-info">
+              <span class="activity-name">{{ activity.name }}</span>
+              <span class="activity-type">{{ activity.type }}</span>
+            </div>
+            <button class="remove-btn" (click)="toggleActivity(activity)" title="Remove activity">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state for selected activities -->
+    <div class="selected-activities-empty" *ngIf="selectedActivities.length === 0">
+      <div class="section-header">
+        <h2>Your Activity Preferences (0)</h2>
+        <div class="preferences-header-content">
+          <p class="drag-hint">Click on activities from the left to add them to your preferences</p>
+        </div>
+      </div>
+      
+      <div class="empty-message">
+        <h3>No Activities Selected</h3>
+        <p>Click on activities from the left to add them to your preferences</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions" *ngIf="!loading">
+    <button 
+      class="confirm-btn"
+      [disabled]="selectedActivities.length === 0"
+      (click)="openConfirmDialog()">
+      Confirm Selection ({{ selectedActivities.length }} activities)
+    </button>
+  </div>
+
+  <div class="loading" *ngIf="loading">
+    <p>Loading activities...</p>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div class="dialog-overlay" *ngIf="showConfirmDialog" (click)="closeConfirmDialog()">
+    <div class="dialog" (click)="$event.stopPropagation()">
+      <h3>Confirm Your Selection</h3>
+      <p>Are you sure you want to proceed with these {{ selectedActivities.length }} activity preferences?</p>
+      <div class="selected-summary">
+        <div *ngFor="let activity of selectedActivities; let i = index" class="summary-item">
+          {{ i + 1 }}. {{ activity.name }}
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="cancel-btn" (click)="closeConfirmDialog()">Cancel</button>
+        <button class="confirm-btn" (click)="confirmSelection()">Yes, Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>

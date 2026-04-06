@@ -1,0 +1,61 @@
+<div class="register-container">
+    <h2>Register</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label>First Name</label>
+            <input formControlName="firstname" type="text" placeholder="First name" />
+            <div class="error" *ngIf="registerForm.get('firstname')?.invalid && registerForm.get('firstname')?.touched">
+                First name is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Last Name</label>
+            <input formControlName="lastname" type="text" placeholder="Last name" />
+            <div class="error" *ngIf="registerForm.get('lastname')?.invalid && registerForm.get('lastname')?.touched">
+                Last name is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input formControlName="email" type="email" placeholder="Email address" />
+            <div class="error" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                Valid email is required
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password" />
+            <div class="show-password">
+                <label for="showPassword">Show Password</label>
+                <input type="checkbox" [(ngModel)]="showPassword" [ngModelOptions]="{ standalone: true }"
+                    name="showPassword" id="showPassword" />
+
+            </div>
+            <div class="error" *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+                Password must be at least 6 characters
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Role</label>
+            <select formControlName="role">
+                <option value="student">Student</option>
+                <option value="ta">TA</option>
+                <option value="professor">Professor</option>
+            </select>
+        </div>
+
+        <button type="submit" [disabled]="registerForm.invalid || loading">Register</button>
+
+        <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <p class="link">
+            Already have an account?
+            <a (click)="router.navigate(['/login'])">Login here</a>
+        </p>
+    </form>
+</div>

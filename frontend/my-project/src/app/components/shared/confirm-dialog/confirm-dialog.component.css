@@ -1,0 +1,119 @@
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .dialog {
+    background: white;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+  }
+  
+  .dialog-header {
+    padding: 25px 25px 0;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .dialog-header h3 {
+    color: #2c5aa0;
+    margin: 0 0 20px 0;
+    font-size: 1.5rem;
+  }
+  
+  .dialog-body {
+    padding: 25px;
+  }
+  
+  .dialog-body p {
+    color: #666;
+    margin: 0;
+    line-height: 1.5;
+    font-size: 1.1rem;
+  }
+  
+  .dialog-actions {
+    padding: 0 25px 25px;
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+  }
+  
+  .cancel-btn,
+  .confirm-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+  
+  .cancel-btn {
+    background: #6c757d;
+    color: white;
+  }
+  
+  .cancel-btn:hover {
+    background: #5a6268;
+  }
+  
+  .confirm-btn {
+    background: #2c5aa0;
+    color: white;
+  }
+  
+  .confirm-btn:hover {
+    background: #1e3d72;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideIn {
+    from { 
+      opacity: 0;
+      transform: translateY(-20px) scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .dialog {
+      margin: 20px;
+      width: calc(100% - 40px);
+    }
+    
+    .dialog-header,
+    .dialog-body {
+      padding: 20px;
+    }
+    
+    .dialog-actions {
+      padding: 0 20px 20px;
+      flex-direction: column;
+    }
+    
+    .cancel-btn,
+    .confirm-btn {
+      width: 100%;
+    }
+  }

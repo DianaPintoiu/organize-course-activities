@@ -1,0 +1,63 @@
+<div class="dashboard-container">
+  <div class="welcome-section">
+    <h1>Welcome, {{ studentName }}!</h1>
+    <p>Complete the following steps to set your activity preferences</p>
+  </div>
+
+  <div class="steps-container">
+    <div class="step-card" [class]="getStepStatus(0)" (click)="navigateToStep(0)">
+      <div class="step-number">1</div>
+      <div class="step-content">
+        <h3>Person & TA Preferences</h3>
+        <p>Choose people to work with and select a TA</p>
+        <div class="step-status">
+          <span *ngIf="completedSteps[0]" class="status-completed">✓ Completed</span>
+          <span *ngIf="!completedSteps[0]" class="status-pending">Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" [class]="getStepStatus(1)" (click)="navigateToStep(1)">
+      <div class="step-number">2</div>
+      <div class="step-content">
+        <h3>Select Preferences</h3>
+        <p>Choose and order your general preferences</p>
+        <div class="step-status">
+          <span *ngIf="completedSteps[1]" class="status-completed">✓ Completed</span>
+          <span *ngIf="!completedSteps[1]" class="status-pending">Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" [class]="getStepStatus(2)" (click)="navigateToStep(2)">
+      <div class="step-number">3</div>
+      <div class="step-content">
+        <h3>Activity Preferences</h3>
+        <p>Select and order your preferred activities</p>
+        <div class="step-status">
+          <span *ngIf="completedSteps[2]" class="status-completed">✓ Completed</span>
+          <span *ngIf="!completedSteps[2]" class="status-pending">Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-card" [class]="getStepStatus(3)" (click)="navigateToStep(3)">
+      <div class="step-number">4</div>
+      <div class="step-content">
+        <h3>Assigned Activities</h3>
+        <p>View your assigned activities</p>
+        <div class="step-status">
+          <span class="status-info">View Results</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h3>Your Progress</h3>
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="(completedCount / 3) * 100"></div>
+    </div>
+    <p>{{ completedCount }} of 3 steps completed</p>
+  </div>
+</div>

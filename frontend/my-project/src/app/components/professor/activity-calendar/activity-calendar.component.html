@@ -1,0 +1,115 @@
+<div class="calendar-container">
+  <div class="header">
+    <h1>Activity Calendar</h1>
+    <p>Schedule activities and manage your calendar</p>
+  </div>
+
+  <div class="content">
+    <!-- Activity Scheduling Panel -->
+    <div class="scheduling-panel">
+      <h2>Schedule Activity</h2>
+      
+      <div class="activity-selection">
+        <h3>Select Activity</h3>
+        <div class="activity-list">
+          <div 
+            *ngFor="let activity of activities" 
+            class="activity-option"
+            [class.selected]="selectedActivity?.activity_id === activity.activity_id"
+            (click)="selectActivity(activity)">
+            <h4>{{ activity.name }}</h4>
+            <p>{{ activity.type }} - {{ activity.duration }}min</p>
+            
+            <!-- Teaching Assistant Section -->
+            <div class="teaching-assistant" *ngIf="activity.teaching_assistant">
+              <span class="ta-label">TA:</span>
+              <span class="ta-name">{{ getTeachingAssistantName(activity.teaching_assistant) }}</span>
+            </div>
+            <div class="no-ta" *ngIf="!activity.teaching_assistant">
+              <span class="no-ta-text">No TA assigned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="datetime-selection" *ngIf="selectedActivity">
+        <h3>Select Date & Time</h3>
+        <div class="datetime-inputs">
+          <div class="input-group">
+            <label for="date">Date</label>
+            <input 
+              type="date" 
+              id="date" 
+              [(ngModel)]="selectedDate"
+              [min]="currentDate.toISOString().split('T')[0]">
+          </div>
+          <div class="input-group">
+            <label for="time">Time</label>
+            <input 
+              type="time" 
+              id="time" 
+              [(ngModel)]="selectedTime">
+          </div>
+        </div>
+        
+        <div class="scheduling-actions">
+          <button 
+            class="schedule-btn"
+            [disabled]="!selectedDate || !selectedTime"
+            (click)="scheduleActivity()">
+            Schedule Activity
+          </button>
+          <button class="cancel-btn" (click)="resetSelection()">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <div class="algorithm-section">
+        <h3>Algorithm Control</h3>
+        <p>Run the assignment algorithm to assign students to activities based on their preferences.</p>
+        <button class="algorithm-btn" (click)="runAlgorithm()">
+          Run Assignment Algorithm
+        </button>
+      </div>
+    </div>
+
+    <!-- Calendar Display -->
+    <div class="calendar-display">
+      <div class="calendar-header">
+        <button class="nav-btn" (click)="previousMonth()">‹</button>
+        <h2>{{ formatDate(currentDate) }}</h2>
+        <button class="nav-btn" (click)="nextMonth()">›</button>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="day-header">Sun</div>
+        <div class="day-header">Mon</div>
+        <div class="day-header">Tue</div>
+        <div class="day-header">Wed</div>
+        <div class="day-header">Thu</div>
+        <div class="day-header">Fri</div>
+        <div class="day-header">Sat</div>
+
+        <div 
+          *ngFor="let day of calendarDays" 
+          class="calendar-day"
+          [class.other-month]="!isCurrentMonth(day)"
+          [class.today]="isToday(day)">
+          
+          <div class="day-number">{{ day.getDate() }}</div>
+          
+          <div class="day-events">
+            <div 
+              *ngFor="let event of getEventsForDate(day)" 
+              class="event"
+              (click)="removeEvent(event)">
+              <span class="event-title">{{ event.title }}</span>
+              <span class="event-time">{{ event.date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
